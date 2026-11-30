@@ -5,6 +5,7 @@ competencies on the home page, the papers on /research/ and the pieces on
 
     python3 scripts/build-llms.py
 
+The sync-writing workflow runs it, so new articles show up on their own.
 """
 import html
 import json

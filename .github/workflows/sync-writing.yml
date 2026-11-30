@@ -43,17 +43,20 @@ jobs:
       - name: Rebuild the Italian, French and German pages from the refreshed English ones
         run: python3 scripts/build-i18n.py
 
+      - name: Refresh llms.txt
+        run: python3 scripts/build-llms.py
+
       - name: Commit if changed
         id: commit
         run: |
-          if git diff --quiet -- writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html; then
+          if git diff --quiet -- writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt; then
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "munister-writing-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html
+          git add writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt
           git commit -m "writing: sync articles from EPRIS Journal [auto]"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
