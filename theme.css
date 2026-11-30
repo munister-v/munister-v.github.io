@@ -562,3 +562,20 @@ body.th{--chip:#eef0fb;--chip-ink:#2f3fc9}
 .th .featured .feat .meta{opacity:.7}
 .th .featured .feat .app-badge{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 @media (max-width:760px){.th .featured .feat:nth-child(n){padding:9px 9px 4px}.th .featured .feat .shot,.th .featured .feat.feat-app .shot{border-radius:calc(var(--r-lg) - 9px)}}
+
+/* An odd last card takes the whole row: picture on the left, text on the right */
+@media (min-width:761px){
+  .th .featured .feat:last-child:nth-child(odd){
+    grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto 1fr;column-gap:clamp(20px,3vw,40px);align-content:stretch
+  }
+  .th .featured .feat:last-child:nth-child(odd) .shot{grid-column:1;grid-row:1 / span 4;align-self:center}
+  .th .featured .feat:last-child:nth-child(odd) .role,
+  .th .featured .feat:last-child:nth-child(odd) h3,
+  .th .featured .feat:last-child:nth-child(odd) p,
+  .th .featured .feat:last-child:nth-child(odd) .meta{grid-column:2;margin-inline:0 12px}
+  .th .featured .feat:last-child:nth-child(odd) .role{grid-row:1;margin-top:22px}
+  .th .featured .feat:last-child:nth-child(odd) h3{grid-row:2}
+  .th .featured .feat:last-child:nth-child(odd) p{grid-row:3;max-width:52ch}
+  .th .featured .feat:last-child:nth-child(odd) .meta{grid-row:4;align-self:end}
+}
