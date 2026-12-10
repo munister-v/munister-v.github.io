@@ -38,6 +38,12 @@ CARDS = {
     "book": (1600, 2400),
     "publishing": (1600, 2400),
     "studio": (1600, 2400),
+    "ep-publishing": (1600, 2400),
+    "ep-journal": (1600, 2400),
+    "ep-daily": (1600, 2400),
+    "ep-museum": (1600, 2400),
+    "ep-studio": (1600, 2400),
+    "ep-tele": (1600, 2400),
 }
 
 
