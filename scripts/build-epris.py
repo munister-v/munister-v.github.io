@@ -170,7 +170,7 @@ def build():
     toc = "".join(f'<li><a href="#{k}"><span class="n">{first[k]:02d}</span><span class="t">{esc(s[k]["kick"])}</span></a></li>' for k in order)
     h.append(f'<nav class="toc-sec" aria-labelledby="toc-h"><p class="kick" id="toc-h">{esc(t["contents"])}</p><ol class="toc">{toc}</ol></nav>')
     # письмо и цифры
-    tiles = "".join(f'<li><a href="#{k}"><img src="{IMG}/inside/{k}.webp?v=1" alt="" width="600" height="750" loading="lazy" decoding="async">'
+    tiles = "".join(f'<li><a href="#{k}"><img src="{IMG}/inside/{k}.webp?v={2 if k == "publishing" else 1}" alt="" width="600" height="750" loading="lazy" decoding="async">'
                     f'<span><span class="n">{first[k]:02d}</span>{esc(s[k]["kick"].replace("EPRIS ", ""))}</span></a></li>'
                     for k in order[:6])
     letter = "".join(f'<p class="body">{esc(p)}</p>' for p in t["letter"])
