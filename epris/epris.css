@@ -134,12 +134,16 @@ html.ep-page .site-head,html.ep-page .site-head.is-scrolled{box-shadow:0 1px 0 r
 .letter .body{font-size:clamp(18px,1.35vw,20px);line-height:1.7;max-width:33rem}
 .letter .sign{margin-top:32px;font-size:14px;line-height:1.5;color:var(--soft)}
 .letter .sign b{display:block;font-weight:400;color:var(--ink)}
-.figures{background:#f5f4f1}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
-.nums div{padding:clamp(18px,2.2vw,30px) 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.4;color:var(--soft)}
-.nums div:nth-child(odd){padding-right:18px;border-right:1px solid var(--hair)}
-.nums div:nth-child(even){padding-left:clamp(18px,2.4vw,34px)}
-.nums b{display:block;font-family:var(--font-head);font-weight:400;font-size:clamp(2.4rem,4.4vw,4.4rem);letter-spacing:-.05em;line-height:1;color:var(--ink);margin-bottom:10px}
+.figures > .rv{position:absolute;inset:var(--pad) var(--pad) calc(var(--pad) + 56px);display:flex;flex-direction:column}
+.inside{flex:1;min-height:0;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:clamp(12px,1.4vw,20px) clamp(10px,1.2vw,16px)}
+.inside li{min-height:0;display:flex}
+.inside a{flex:1;min-height:0;display:flex;flex-direction:column}
+.inside a{text-decoration:none;color:var(--ink)}
+.inside img{display:block;width:100%;flex:1;min-height:0;height:auto;object-fit:cover;background:#f5f4f1;transition:opacity .3s}
+.inside a > span{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-family:var(--font-head);font-size:13px;letter-spacing:-.01em}
+.inside .n{font-size:11px;color:var(--brown)}
+.inside a:hover img,.inside a:focus-visible img{opacity:.86}
+.inside a:hover > span,.inside a:focus-visible > span{text-decoration:underline;text-underline-offset:3px}
 
 /* Издательство: разворот во всю ширину */
 .wide-pg{grid-column:1 / -1;min-height:0}
@@ -184,6 +188,9 @@ html.rv .rv.in{opacity:1;transform:none}
   .pg{min-height:0;padding-bottom:var(--pad)}
   .spread > .pg::after,.spread > .pg::before{display:none}
   .pf{display:none}
+  .figures > .rv{position:static}
+  .inside{grid-template-rows:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inside img{flex:none;aspect-ratio:4/5}
   .spread > .plate{order:-1;height:min(125vw,86svh)}
   .plate figcaption{bottom:18px}
   .screens{padding:28px var(--pad) 52px}

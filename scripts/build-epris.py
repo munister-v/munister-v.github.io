@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_V = 7
+CSS_V = 8
 IMG = "/epris/img"
 EXT = 'target="_blank" rel="noopener"'
 APP = "https://apps.apple.com/us/app/epris-journal/id6815797964"
@@ -24,9 +24,7 @@ T = {
   "cover_cap": "Jimmy Delatour, special issue, page 16",
   "cover_alt": "A full-page photograph from the EPRIS special issue on Jimmy Delatour",
   "contents": "Contents",
-  "figures": "In figures",
-  "nums": [("97", "essays and interviews"), ("8", "languages in the archive"), ("55", "halls in the museum"),
-           ("760", "works by 399 artists"), ("11", "printed issues"), ("3", "apps on the App Store")],
+  "figures": "Inside",
   "dear": "Dear reader,",
   "letter": ["EPRIS began as a journal of art, architecture and design. Other rooms were added around it, one at a time: an app to carry it in the hand, a short page for the morning, a museum that keeps no hours, a press for printed issues, a messenger for the conversations that follow, and a studio in Milan.",
              "This catalogue walks through them in order, one spread for each."],
@@ -172,12 +170,14 @@ def build():
     toc = "".join(f'<li><a href="#{k}"><span class="n">{first[k]:02d}</span><span class="t">{esc(s[k]["kick"])}</span></a></li>' for k in order)
     h.append(f'<nav class="toc-sec" aria-labelledby="toc-h"><p class="kick" id="toc-h">{esc(t["contents"])}</p><ol class="toc">{toc}</ol></nav>')
     # письмо и цифры
-    nums = "".join(f"<div><b>{n}</b>{esc(l)}</div>" for n, l in t["nums"])
+    tiles = "".join(f'<li><a href="#{k}"><img src="{IMG}/inside/{k}.webp?v=1" alt="" width="600" height="750" loading="lazy" decoding="async">'
+                    f'<span><span class="n">{first[k]:02d}</span>{esc(s[k]["kick"].replace("EPRIS ", ""))}</span></a></li>'
+                    for k in order[:6])
     letter = "".join(f'<p class="body">{esc(p)}</p>' for p in t["letter"])
     h.append(f'<section class="spread hello" aria-labelledby="dear-h">'
              f'<div class="pg txt letter"><div class="rv"><h2 class="dear" id="dear-h">{esc(t["dear"])}</h2>{letter}'
              f'<p class="sign"><b>{esc(t["sign"][0])}</b>{esc(t["sign"][1])}</p></div>{pf("EPRIS", 2)}</div>'
-             f'<div class="pg txt figures"><div class="rv"><p class="kick">{esc(t["figures"])}</p><div class="nums">{nums}</div></div>{pf(t["figures"], 3)}</div></section>')
+             f'<div class="pg txt figures"><div class="rv"><p class="kick">{esc(t["figures"])}</p><ul class="inside">{tiles}</ul></div>{pf(t["figures"], 3)}</div></section>')
 
     def sec(k, left, right):
         h.append(f'<section class="spread" id="{k}" aria-labelledby="{k}-h">{left}{right}</section>')
