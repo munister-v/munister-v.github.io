@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_V = 3
+CSS_V = 4
 IMG = "/epris/img"
 EXT = 'target="_blank" rel="noopener"'
 APP = "https://apps.apple.com/us/app/epris-journal/id6815797964"
