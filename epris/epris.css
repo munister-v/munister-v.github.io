@@ -91,13 +91,22 @@ html.ep-page .site-head,html.ep-page .site-head.is-scrolled{box-shadow:0 1px 0 r
 .plate.photo{background:#fff}
 .plate.photo > figure > img{bottom:auto;height:calc(100% - var(--pad) * .55 - 64px)}
 
-/* Экраны на цветной полосе, плоско, без корпуса */
-.screens{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,26px);padding:var(--pad) var(--pad) calc(var(--pad) + 70px)}
-.screens img{width:min(42%,300px);height:auto;border-radius:10px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
-.screens.three img{width:min(30%,240px)}
-.screens.three img:nth-child(2){transform:translateY(-7%)}
-.screens.one img{width:min(56%,330px)}
-.dark .screens img{outline-color:rgba(255,255,255,.14)}
+/* Экраны: iPhone в корпусе, по центру полосы. Высота считается от самой
+   полосы (container units): телефоны занимают её целиком по высоте или по
+   ширине, смотря что упрётся раньше, и не висят в верхней половине */
+.screens{--n:1;--g:clamp(12px,1.8vw,28px);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:var(--g);
+  padding:clamp(28px,4vw,64px) var(--pad) calc(var(--pad) * .55 + 64px);container-type:size}
+.screens.two{--n:2}.screens.three{--n:3}
+.screens img{flex:none;width:auto;max-width:none;
+  height:min(100cqh,(100cqw - var(--g) * (var(--n) - 1)) / var(--n) * 2.065,720px);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.12)) drop-shadow(0 24px 36px rgba(0,0,0,.18))}
+.dark .screens img{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+/* Три экрана: средний впереди, боковые меньше и заходят за него */
+.screens.three{--g:0px}
+.screens.three img{height:min(100cqh,78cqw,720px);position:relative}
+.screens.three img:nth-child(2){z-index:2}
+.screens.three img:nth-child(1){margin-right:-7cqw;transform:scale(.86);transform-origin:100% 60%}
+.screens.three img:nth-child(3){margin-left:-7cqw;transform:scale(.86);transform-origin:0 60%}
 
 /* Обложка */
 .cover .pg{min-height:calc(100svh - var(--bar));max-height:1100px}
@@ -172,22 +181,28 @@ html.rv .rv.in{opacity:1;transform:none}
 }
 @media (max-width:900px){
   .spread{grid-template-columns:1fr}
-  .pg{min-height:0;padding-bottom:calc(var(--pad) + 48px)}
+  .pg{min-height:0;padding-bottom:var(--pad)}
   .spread > .pg::after,.spread > .pg::before{display:none}
-  .spread > .plate{order:-1;aspect-ratio:4/5;max-height:90svh}
-  .spread > .plate.photo{aspect-ratio:auto}
-  .spread > .plate.photo > figure{flex:none;aspect-ratio:4/5}
-  .spread > .plate.photo > figure > img{position:static;height:100%;object-fit:cover}
+  .pf{display:none}
+  .spread > .plate{order:-1;height:min(125vw,86svh)}
+  .plate figcaption{bottom:18px}
+  .screens{padding:28px var(--pad) 52px}
+  .plate.sheet > figure > img{padding:28px var(--pad) 52px}
+  .spread > .plate.photo{height:auto}
+  .spread > .plate.photo > figure{flex:none}
+  .spread > .plate.photo > figure > img{position:static;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
   .spread > .plate.photo figcaption{position:static;padding:10px var(--pad) 0}
-  .spread > .plate.photo{padding-bottom:92px}
+  .spread > .plate.photo{padding-bottom:18px}
   .cover .pg{min-height:0;max-height:none}
-  .cover .tp{min-height:calc(86svh - var(--bar))}
-  .cover > .plate{order:0;aspect-ratio:3/4}
+  .cover .tp{min-height:0}
+  .cover h1{margin-top:clamp(40px,10vw,72px)}
+  .cover .by{padding-top:32px}
+  .cover > .plate{order:0;height:min(133vw,90svh)}
   .wide-pg .head{grid-template-columns:1fr;align-items:start}
   .wide-pg .head h2{margin-bottom:.4em}
   .toc-sec{display:block;padding:var(--pad) var(--pad) calc(var(--pad) * .8);border-bottom:1px solid var(--c-rule)}
   .toc-sec .kick{margin-bottom:12px}
-  .figures{padding-bottom:calc(var(--pad) + 48px)}
+  .figures{padding-bottom:var(--pad)}
 }
 @media (max-width:640px){
   html.ep-page{--pad:22px}
@@ -197,11 +212,14 @@ html.rv .rv.in{opacity:1;transform:none}
   .facts > div{grid-template-columns:1fr;gap:2px}
   .nums b{font-size:2.4rem}
   .go .bt{flex:1 1 100%}
-  .screens{padding:22px 22px 70px}
+  .screens.three{--n:2;--g:14px}
   .screens.three img:nth-child(3){display:none}
-  .screens.three img{width:44%}
+  .screens.three img,.screens.three img:nth-child(1){height:min(100cqh,(100cqw - var(--g)) / 2 * 2.065);margin:0;transform:none}
   .covers a{font-size:11px}
   .back .t{font-size:1.45rem}
-  .back .links{justify-content:flex-start}
+  .back .links{display:grid;grid-template-columns:1fr 1fr}
+  .back .links .bt{width:100%;padding:0 12px}
+  .back .links li:last-child:nth-child(odd){grid-column:1 / -1}
+  .back .fo{flex-direction:column-reverse;align-items:stretch;text-align:center}
   .book{padding:22px}
 }

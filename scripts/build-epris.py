@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_V = 6
+CSS_V = 7
 IMG = "/epris/img"
 EXT = 'target="_blank" rel="noopener"'
 APP = "https://apps.apple.com/us/app/epris-journal/id6815797964"
@@ -140,7 +140,8 @@ def text_page(sid, d, num):
 
 
 def screens_plate(cls, files, alts, cap, name, num, kind):
-    imgs = "".join(f'<img src="{IMG}/cat/{f}-screen.webp?v=1" alt="{esc(a)}" width="720" height="{1290 if f in ("daily","museum","studio") else 1370}" loading="lazy" decoding="async">'
+    # экраны в корпусе iPhone (прозрачные углы), одной высоты во всех разделах
+    imgs = "".join(f'<img src="{IMG}/{f}-phone.webp?v=1" alt="{esc(a)}" width="780" height="1611" loading="lazy" decoding="async">'
                    for f, a in zip(files, alts))
     light = cls in ("dark", "sky")
     return (f'<div class="pg plate {cls}"><figure><div class="screens {kind} rv">{imgs}</div>'

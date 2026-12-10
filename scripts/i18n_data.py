@@ -2,6 +2,20 @@
 # Keys are the whitespace-collapsed text of one text node or one meta attribute.
 # Proper names, product names, domains, paper titles and article titles stay as they are.
 T = {
+# EPRIS card and card buttons on the home page
+"One journal. Seven ways in.": ("Una rivista. Sette porte d’ingresso.", "Une revue. Sept façons d’y entrer.", "Ein Magazin. Sieben Wege hinein."),
+"Open the catalogue": ("Apri il catalogo", "Ouvrir le catalogue", "Katalog öffnen"),
+"The journal, the app, the museum, publishing, the messenger and the studio": ("La rivista, l’app, il museo, l’editoria, il messenger e lo studio", "La revue, l’app, le musée, l’édition, la messagerie et le studio", "Das Magazin, die App, das Museum, der Verlag, der Messenger und das Studio"),
+"Visit the site": ("Visita il sito", "Voir le site", "Website öffnen"),
+'Teleepris: two iPhone screens of the app, the chat list and a chat': ('Teleepris: due schermate dell’app su iPhone, l’elenco delle chat e una chat', 'Teleepris : deux écrans de l’app sur iPhone, la liste des discussions et une discussion', 'Teleepris: zwei iPhone-Bildschirme der App, die Chatliste und ein Chat'),
+'EPRIS Museum: the title and the home page of museum.eprisjournal.com': ('EPRIS Museum: il titolo e la home page di museum.eprisjournal.com', 'EPRIS Museum : le titre et la page d’accueil de museum.eprisjournal.com', 'EPRIS Museum: der Titel und die Startseite von museum.eprisjournal.com'),
+'EPRIS Journal: the title and the home page of eprisjournal.com': ('EPRIS Journal: il titolo e la home page di eprisjournal.com', 'EPRIS Journal : le titre et la page d’accueil de eprisjournal.com', 'EPRIS Journal: der Titel und die Startseite von eprisjournal.com'),
+'EPRIS Daily: the title and the home page of daily.eprisjournal.com': ('EPRIS Daily: il titolo e la home page di daily.eprisjournal.com', 'EPRIS Daily : le titre et la page d’accueil de daily.eprisjournal.com', 'EPRIS Daily: der Titel und die Startseite von daily.eprisjournal.com'),
+'Daily edition': ('Edizione quotidiana', 'Édition quotidienne', 'Tägliche Ausgabe'),
+'The daily edition of EPRIS Journal: one short piece on art, architecture or design every day, in English.': ('L’edizione quotidiana di EPRIS Journal: ogni giorno un breve pezzo su arte, architettura o design, in inglese.', 'L’édition quotidienne d’EPRIS Journal : chaque jour, un court texte sur l’art, l’architecture ou le design, en anglais.', 'Die tägliche Ausgabe von EPRIS Journal: jeden Tag ein kurzer Text über Kunst, Architektur oder Design, auf Englisch.'),
+'EPRIS Publishing: covers of eight special issues with the guests’ names': ('EPRIS Publishing: le copertine di otto numeri speciali con i nomi degli ospiti', 'EPRIS Publishing : les couvertures de huit numéros spéciaux avec le nom des invités', 'EPRIS Publishing: die Cover von acht Sonderausgaben mit den Namen der Gäste'),
+'EPRIS Studio: the title and the home page of studio.eprisjournal.com': ('EPRIS Studio: il titolo e la home page di studio.eprisjournal.com', 'EPRIS Studio : le titre et la page d’accueil de studio.eprisjournal.com', 'EPRIS Studio: der Titel und die Startseite von studio.eprisjournal.com'),
+"View the certificate": ("Vedi il certificato", "Voir le certificat", "Zertifikat ansehen"),
 # ---- shared chrome -------------------------------------------------------
 "Skip to content": ("Vai al contenuto", "Aller au contenu", "Zum Inhalt springen"),
 "Work": ("Lavori", "Réalisations", "Arbeiten"),
