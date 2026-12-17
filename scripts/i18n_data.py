@@ -120,6 +120,15 @@ T = {
     "TaxTech : l’écran d’ouverture, le Colisée de nuit sous la ligne « Pay like Rome » avec une carte bancaire et un paiement",
     "TaxTech: der Startbildschirm, das Kolosseum bei Nacht unter der Zeile „Pay like Rome“ mit Bankkarte und Zahlung"),
 "Virtual museum": ("Museo virtuale", "Musée virtuel", "Virtuelles Museum"),
+"Picture search": ("Ricerca di immagini", "Recherche d’images", "Bildersuche"),
+"EPRIS go: the title and a search for Hokusai on go.eprisjournal.com": (
+    "EPRIS go: il titolo e una ricerca di Hokusai su go.eprisjournal.com",
+    "EPRIS go : le titre et une recherche de Hokusai sur go.eprisjournal.com",
+    "EPRIS go: der Titel und eine Suche nach Hokusai auf go.eprisjournal.com"),
+"One search across the open collections of The Met, the Rijksmuseum, the Smithsonian, Harvard and seven more museums, Europeana and artists’ own websites. Every picture shows its source and licence.": (
+    "Un’unica ricerca nelle collezioni aperte del Met, del Rijksmuseum, dello Smithsonian, di Harvard e di altri sette musei, in Europeana e sui siti degli artisti. Ogni immagine mostra la sua fonte e la sua licenza.",
+    "Une seule recherche dans les collections ouvertes du Met, du Rijksmuseum, du Smithsonian, de Harvard et de sept autres musées, dans Europeana et sur les sites des artistes. Chaque image indique sa source et sa licence.",
+    "Eine Suche in den offenen Sammlungen des Met, des Rijksmuseum, des Smithsonian, von Harvard und sieben weiteren Museen, in Europeana und auf den Websites der Künstler. Jedes Bild zeigt seine Quelle und Lizenz."),
 "A museum without a building: 583 openly licensed works by 360 artists, hung as one route through 40 halls, each shown at its true scale with source and licence.": (
     "Un museo senza edificio: 583 opere con licenza aperta di 360 artisti, disposte come un unico percorso attraverso 40 sale, ciascuna mostrata nella sua scala reale con fonte e licenza.",
     "Un musée sans bâtiment : 583 œuvres sous licence libre de 360 artistes, accrochées en un seul parcours à travers 40 salles, chacune montrée à sa taille réelle avec sa source et sa licence.",
