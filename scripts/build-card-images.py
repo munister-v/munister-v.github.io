@@ -34,7 +34,7 @@ CARDS = {
     "taxtech": (800, 1600),
     "teached": (800, 1600),
     "teleepris": (1600, 2400),
-    "clair": (1600, 2400),
+    "cassiopeia": (1600, 2400),
     "book": (1600, 2400),
     "publishing": (1600, 2400),
     "studio": (1600, 2400),
