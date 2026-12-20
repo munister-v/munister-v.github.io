@@ -623,3 +623,64 @@ body.th{--chip:#eef0fb;--chip-ink:#2f3fc9}
 }
 @media (max-width:1100px){.featured.featured--sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.featured.featured--sm{grid-template-columns:1fr}.featured--sm .feat h3{font-size:24px}}
+
+/* ===== v22: project cards. Six lead cards: text above, the product itself below, one calm ground each.
+   The rest are quiet tiles with a picture flush with the top. ===== */
+.leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.1vw,16px)}
+.lead{--bg:#eceae4;--ink:#14161b;--btn:#14161b;--btn-ink:#fff;position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  border-radius:var(--r-lg);background:var(--bg);color:var(--ink);text-decoration:none;transition:box-shadow .4s ease}
+.lead-text{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.4vw,36px) clamp(20px,2.4vw,36px) 0}
+.lead-top{display:flex;align-items:center;gap:16px}
+.lead-icon{flex:none;width:56px;height:56px;border-radius:13px;box-shadow:0 0 0 1px rgba(15,17,23,.08)}
+.th .lead h3{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(22px,2.1vw,30px);line-height:1.15;letter-spacing:0;color:inherit}
+.lead .role,.tile .role{font-family:var(--font-sans);font-size:14px;line-height:1.4;letter-spacing:0;text-transform:none;color:inherit;opacity:.72}
+.lead .role{margin-top:3px}
+.lead p{max-width:54ch;margin:20px 0 0;font-family:var(--font-sans);font-size:17px;line-height:1.5;color:inherit;text-wrap:pretty}
+.lead-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:22px}
+.lead .app-badge{display:block;width:132px;height:44px}
+.lead .card-btn,.tile .card-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--btn);color:var(--btn-ink);
+  font-family:var(--font-sans);font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.lead-art{margin-top:clamp(18px,2vw,30px);pointer-events:none}
+.lead-art img{display:block;width:100%;height:auto;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.lead:focus-visible,.tile:focus-visible{outline:3px solid #2f3fc9;outline-offset:3px}
+
+.lead--teached{--bg:#dbe99c}
+.lead--teleepris{--bg:#3548d8;--ink:#fff;--btn:#fff;--btn-ink:#14161b}
+.lead--taxtech{--bg:#2b2419;--ink:#f6f0e2;--btn:#e6c98f;--btn-ink:#1d170c;background:radial-gradient(90% 60% at 50% 78%,#6d5730 0%,rgba(109,87,48,0) 100%),var(--bg)}
+.lead--architectura{--bg:#efe5d1}
+/* MIST: the photograph is the card */
+.lead--mist{--bg:#12140f;--ink:#f5f3ec;--btn:#f5f3ec;--btn-ink:#14150e}
+.lead--mist .lead-act{margin-top:0}
+.lead--mist .lead-icon{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.lead--mist .lead-art{position:absolute;inset:0;z-index:-1;margin:0}
+.lead--mist .lead-art img{height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 70%}
+.lead--mist::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,15,11,.92) 0%,rgba(14,15,11,.82) 34%,rgba(14,15,11,0) 62%);pointer-events:none}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,16px)}
+.tile{--btn:#fff;--btn-ink:#14161b;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-md);background:#f4f4f1;color:#14161b;text-decoration:none}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(15,17,23,.1);pointer-events:none}
+.tile-art{overflow:hidden;aspect-ratio:4 / 3;background:#e9e9e4}
+.tile-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile-text{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.tile .role{font-size:13px}
+.th .tile h3{margin:4px 0 0;font-family:var(--font-head);font-weight:400;font-size:20px;line-height:1.25;letter-spacing:0;color:inherit}
+.tile p{margin:10px 0 0;font-family:var(--font-sans);font-size:15px;line-height:1.5;color:#3a3d47;text-wrap:pretty}
+.tile-act{margin-top:auto;padding-top:18px}
+.tile .card-btn{min-height:40px;padding:0 18px;font-size:14px}
+.tile .app-badge{display:block;width:120px;height:40px}
+
+@media (hover:hover){
+  .lead:hover .lead-art img{transform:scale(1.025)}
+  .lead--mist:hover .lead-art img{transform:scale(1.02)}
+  .tile:hover .tile-art img{transform:scale(1.03)}
+  .tile:hover .card-btn{background:#14161b;color:#fff}
+}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .leads{grid-template-columns:1fr}
+  .lead p{font-size:16px;margin-top:16px}
+  .lead-icon{width:52px;height:52px;border-radius:12px}
+  .lead--mist{min-height:620px}
+}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}.th .tile h3{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.lead-art img,.tile-art img{transition:none}.lead:hover .lead-art img,.tile:hover .tile-art img{transform:none}}

@@ -183,7 +183,7 @@
 (() => {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const items = [...document.querySelectorAll('.feat, .ledger .row, .writing a, .sec-head')];
+  const items = [...document.querySelectorAll('.feat, .lead, .tile, .ledger .row, .writing a, .sec-head')];
   if (!items.length) return;
   document.documentElement.classList.add('js-reveal');
   items.forEach((el) => el.classList.add('reveal'));
