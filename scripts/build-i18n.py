@@ -220,13 +220,32 @@ def patch_existing():
 
 
 def sitemap():
+    """Home, research and CV exist in en, uk, it, fr and de: every one of those entries lists all five (and x-default)."""
     p = os.path.join(ROOT, "sitemap.xml")
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"\s*<!-- i18n:start -->.*?<!-- i18n:end -->", "", s, flags=re.S)
+    langs = ("en", "uk", "it", "fr", "de")
+    XH = '<xhtml:link xmlns:xhtml="http://www.w3.org/1999/xhtml" rel="alternate" hreflang="%s" href="%s"/>'
+
+    def alts(page):
+        rows = [XH % (l, SITE + url_for(l, page)) for l in langs]
+        rows.append(XH % ("x-default", SITE + url_for("en", page)))
+        return "\n    ".join(rows)
+
+    # the English and Ukrainian entries written by hand: swap their alternates for the full set
+    for page in PAGES:
+        for l in ("en", "uk"):
+            loc = f"<loc>{SITE}{url_for(l, page)}</loc>"
+            m = re.search(r"<url>\s*" + re.escape(loc) + r".*?</url>", s, flags=re.S)
+            if not m:
+                continue
+            block = re.sub(r"\s*<xhtml:link[^>]*/>", "", m.group(0))
+            block = block.replace("</url>", "\n    " + alts(page) + "\n  </url>")
+            s = s.replace(m.group(0), block)
     rows = []
     for lang in ("it", "fr", "de"):
         for page in PAGES:
-            rows.append(f"  <url><loc>{SITE}{url_for(lang, page)}</loc></url>")
+            rows.append(f"  <url>\n    <loc>{SITE}{url_for(lang, page)}</loc>\n    {alts(page)}\n  </url>")
     block = "\n  <!-- i18n:start -->\n" + "\n".join(rows) + "\n  <!-- i18n:end -->"
     s = s.replace("</urlset>", block + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
