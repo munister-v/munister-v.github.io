@@ -102,15 +102,16 @@ T = {
     "Web · Handel · 2026"),
 "Coming soon": ("Prossimamente", "Bientôt disponible", "Demnächst"),
 "Online shop": ("Negozio online", "Boutique en ligne", "Online-Shop"),
-"Training bank · iOS and web": ("Banca didattica · iOS e web", "Banque pédagogique · iOS et web", "Lernbank · iOS und Web"),
+"Digital bank · iOS and web": ("Banca digitale · iOS e web", "Banque numérique · iOS et web", "Digitalbank · iOS und Web"),
+"More work": ("Altri lavori", "Autres travaux", "Weitere Arbeiten"),
 "A fashion shop with a catalogue by brand, sizes with live stock, quantity limits, delivery terms and one-tap payment with a TaxTech card.": (
     "Un negozio di moda con catalogo per marchio, taglie con giacenze in tempo reale, limiti di quantità, condizioni di consegna e pagamento con un tocco tramite carta TaxTech.",
     "Une boutique de mode avec un catalogue par marque, des tailles au stock en temps réel, des quantités limitées, les conditions de livraison et le paiement en un geste avec une carte TaxTech.",
     "Ein Modeshop mit Katalog nach Marken, Größen mit Live-Bestand, Mengenbegrenzung, Lieferbedingungen und Zahlung mit einem Fingertipp per TaxTech-Karte."),
-"A training digital bank on virtual money: account, cards, transfers, deposits, credit and 28 antifraud rules, with every receipt checked by QR.": (
-    "Una banca digitale didattica con denaro virtuale: conto, carte, bonifici, depositi, credito e 28 regole antifrode, con ogni ricevuta verificabile tramite QR.",
-    "Une banque numérique pédagogique en monnaie virtuelle : compte, cartes, virements, dépôts, crédit et 28 règles antifraude, chaque reçu étant vérifiable par QR.",
-    "Eine digitale Lernbank mit virtuellem Geld: Konto, Karten, Überweisungen, Einlagen, Kredit und 28 Betrugsregeln, jeder Beleg per QR prüfbar."),
+"A digital bank: account, cards, transfers, deposits, credit and 28 antifraud rules, with every receipt checked by QR.": (
+    "Una banca digitale: conto, carte, bonifici, depositi, credito e 28 regole antifrode, con ogni ricevuta verificabile tramite QR.",
+    "Une banque numérique : compte, cartes, virements, dépôts, crédit et 28 règles antifraude, chaque reçu étant vérifiable par QR.",
+    "Eine Digitalbank: Konto, Karten, Überweisungen, Einlagen, Kredit und 28 Betrugsregeln, jeder Beleg per QR prüfbar."),
 "Saint Agnes: the opening screen, three people in autumn coats in front of mountains under the line “Autumn has arrived”": (
     "Saint Agnes: la schermata iniziale, tre persone in cappotti autunnali davanti alle montagne sotto la scritta «Autumn has arrived»",
     "Saint Agnes : l’écran d’ouverture, trois personnes en manteaux d’automne devant des montagnes sous la ligne « Autumn has arrived »",
