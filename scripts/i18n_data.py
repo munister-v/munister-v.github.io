@@ -323,7 +323,7 @@ T = {
     "Auteur, rédacteur et chercheur en patrimoine entre journalisme de fond, curation muséale, systèmes éditoriaux et développement de produit.",
     "Autor, Redakteur und Kulturerbe-Forscher zwischen Langform-Journalismus, Museumskuration, Redaktionssystemen und Produktentwicklung."),
 "Viacheslav Munister": ("Viacheslav Munister", "Viacheslav Munister", "Viacheslav Munister"),
-"← munister.com.ua": ("← munister.com.ua", "← munister.com.ua", "← munister.com.ua"),
+"← munister.com": ("← munister.com", "← munister.com", "← munister.com"),
 "Save as PDF": ("Salva come PDF", "Enregistrer en PDF", "Als PDF speichern"),
 "Writer, editor and product lead. Long-form journalism, museum curation and the editorial and civic systems that carry them.": (
     "Autore, editor e responsabile di prodotto. Giornalismo di approfondimento, curatela museale e i sistemi editoriali e civici che li sostengono.",
@@ -552,10 +552,10 @@ T = {
     "Ucraino (madrelingua), inglese (B1), tedesco (B1), polacco (A2), italiano (A1).",
     "Ukrainien (langue maternelle), anglais (B1), allemand (B1), polonais (A2), italien (A1).",
     "Ukrainisch (Muttersprache), Englisch (B1), Deutsch (B1), Polnisch (A2), Italienisch (A1)."),
-"Updated November 2026 · munister.com.ua/cv.html": (
-    "Aggiornato a novembre 2026 · munister.com.ua/cv.html",
-    "Mis à jour en novembre 2026 · munister.com.ua/cv.html",
-    "Stand November 2026 · munister.com.ua/cv.html"),
+"Updated November 2026 · munister.com/cv.html": (
+    "Aggiornato a novembre 2026 · munister.com/cv.html",
+    "Mis à jour en novembre 2026 · munister.com/cv.html",
+    "Stand November 2026 · munister.com/cv.html"),
 # ---- home: heritage block and project picture alt texts -------------------
 'EPRIS Museum: the opening screen, a single wall of paintings under the line “Look closely, at any hour”': (
     'EPRIS Museum: la schermata iniziale, un’unica parete di dipinti sotto la frase «Look closely, at any hour»',

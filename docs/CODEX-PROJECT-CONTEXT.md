@@ -10,7 +10,7 @@
 |----------|----------|
 | **GitHub** | `https://github.com/munister-v/munister-v.github.io` |
 | **Хостинг** | GitHub Pages (гілка `main`, корінь репо) |
-| **Кастомний домен** | `munister.com.ua` (файл `CNAME` у корені) |
+| **Кастомний домен** | `munister.com` (файл `CNAME` у корені) |
 | **Акаунт власника** | `munister-v` |
 
 Це **статичний сайт** (HTML/CSS/JS без білду на CI). Зміни публікуються після `git push` у `main` (затримка GitHub Pages ~1–2 хв).
@@ -21,14 +21,14 @@
 
 | Призначення | URL |
 |-------------|-----|
-| Головна (портфоліо, EN) | `https://munister.com.ua/` |
-| CV | `https://munister.com.ua/cv.html` |
-| **Army Bank — маркетинговий лендінг (UK)** | `https://munister.com.ua/army-bank/` |
-| Якір «Можливості» / продукт | `https://munister.com.ua/army-bank/#products` |
+| Головна (портфоліо, EN) | `https://munister.com/` |
+| CV | `https://munister.com/cv.html` |
+| **Army Bank — маркетинговий лендінг (UK)** | `https://munister.com/army-bank/` |
+| Якір «Можливості» / продукт | `https://munister.com/army-bank/#products` |
 | **Army Bank — PWA / застосунок (Render)** | `https://bank.munister.com.ua/dashboard` |
 | API (базовий шлях) | `https://bank.munister.com.ua/api` |
-| Army Admin (статичний SPA у цьому ж репо) | `https://munister.com.ua/army-admin/` |
-| Редірект `/bank/` → застосунок | `https://munister.com.ua/bank/` → має вести на live app (див. `bank/index.html`) |
+| Army Admin (статичний SPA у цьому ж репо) | `https://munister.com/army-admin/` |
+| Редірект `/bank/` → застосунок | `https://munister.com/bank/` → має вести на live app (див. `bank/index.html`) |
 
 **Важливо:** лендінг на GitHub Pages і бойовий застосунок на Render — **різні хости**. Лендінг лише посилається на Render; бекенд не в цьому репозиторії.
 
@@ -38,7 +38,7 @@
 
 ```
 /
-├── CNAME                 # munister.com.ua
+├── CNAME                 # munister.com
 ├── index.html            # головна сторінка портфоліо + блок Army Bank MVP
 ├── cv.html, letter.html, …
 ├── army-bank/
@@ -69,7 +69,7 @@
 
 ## 5. DNS (коротко, для домену)
 
-Щоб `munister.com.ua` працював з GitHub Pages:
+Щоб `munister.com` працював з GitHub Pages:
 
 - **A** для `@` → чотири IP GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - **CNAME** для `www` → `munister-v.github.io`

@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from i18n_data import LANGS, MONTHS, T  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SITE = "https://munister.com.ua"
+SITE = "https://munister.com"
 
 # page key -> (English source, path under a language folder, path inside the language folder)
 PAGES = {

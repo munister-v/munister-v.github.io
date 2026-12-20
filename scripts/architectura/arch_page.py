@@ -16,10 +16,10 @@ html=f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{L['title']}</title>
 <meta name="description" content="{L['desc']}">
-<link rel="canonical" href="https://munister.com.ua{pre}">
-<link rel="alternate" hreflang="en" href="https://munister.com.ua/architectura/">
-<link rel="alternate" hreflang="uk" href="https://munister.com.ua/architectura/uk/">
-<link rel="alternate" hreflang="x-default" href="https://munister.com.ua/architectura/">
+<link rel="canonical" href="https://munister.com{pre}">
+<link rel="alternate" hreflang="en" href="https://munister.com/architectura/">
+<link rel="alternate" hreflang="uk" href="https://munister.com/architectura/uk/">
+<link rel="alternate" hreflang="x-default" href="https://munister.com/architectura/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" href="/architectura/img/icon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/architectura/img/icon-192.png" type="image/png" sizes="192x192">
@@ -28,16 +28,16 @@ html=f'''<!DOCTYPE html>
 <meta name="color-scheme" content="dark">
 <meta name="apple-itunes-app" content="app-id=6816227873">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://munister.com.ua{pre}">
+<meta property="og:url" content="https://munister.com{pre}">
 <meta property="og:site_name" content="Viacheslav Munister">
 <meta property="og:title" content="{L['title']}">
 <meta property="og:description" content="{L['desc']}">
-<meta property="og:image" content="https://munister.com.ua/architectura/img/og.jpg">
+<meta property="og:image" content="https://munister.com/architectura/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://munister.com.ua/architectura/img/og.jpg">
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"Architectura: Italy Drawn","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://munister.com.ua"+pre,"downloadUrl":STORE,"installUrl":STORE,"image":"https://munister.com.ua/architectura/img/icon-512.png","screenshot":"https://munister.com.ua/architectura/img/og.jpg","description":L['desc'],"inLanguage":["en","ru","it"],"author":{"@type":"Person","name":"Viacheslav Munister","url":"https://munister.com.ua/"},"publisher":{"@type":"Organization","name":"EPRIS Journal","url":"https://eprisjournal.com/"}},ensure_ascii=False)}</script>
+<meta name="twitter:image" content="https://munister.com/architectura/img/og.jpg">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"Architectura: Italy Drawn","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://munister.com"+pre,"downloadUrl":STORE,"installUrl":STORE,"image":"https://munister.com/architectura/img/icon-512.png","screenshot":"https://munister.com/architectura/img/og.jpg","description":L['desc'],"inLanguage":["en","ru","it"],"author":{"@type":"Person","name":"Viacheslav Munister","url":"https://munister.com/"},"publisher":{"@type":"Organization","name":"EPRIS Journal","url":"https://eprisjournal.com/"}},ensure_ascii=False)}</script>
 <link rel="stylesheet" href="/munister.css?v=55">
 <link rel="stylesheet" href="/irpin/irpin.css?v=9">
 <style>.irpin .phone{{aspect-ratio:780/1624;height:auto}}.irpin .hero .app-icon{{border-radius:20px}}</style>

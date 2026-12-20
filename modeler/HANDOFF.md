@@ -3,7 +3,7 @@
 ## Где что
 - Рабочая копия: `/Users/vyacheslawmunister/blueferret/datamodeler/`
 - Репозиторий сайта: `~/dev/munister-site/` → папка `modeler/` (GitHub `munister-v/munister-v.github.io`)
-- Прод: https://munister.com.ua/modeler/ (GitHub Pages + Cloudflare, без сборки)
+- Прод: https://munister.com/modeler/ (GitHub Pages + Cloudflare, без сборки)
 - VPS: `173.242.49.73`, ключ `~/.ssh/teached_vps`, пользователь root. **Модельер там не живёт.** На VPS только поддомены (radio., poruch., bank. …), nginx `/etc/nginx/conf.d/`
 - Данные пользователей только в localStorage браузера (`schemata:*`)
 

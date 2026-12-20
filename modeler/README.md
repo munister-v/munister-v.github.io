@@ -2,7 +2,7 @@
 
 Schemata is an open-source browser data modeller for **Oracle Database**. Plain HTML5 and ES modules: no build step, no backend. Interface in Ukrainian and English. The only third-party code is [sql.js](https://github.com/sql-js/sql.js) (MIT), vendored in `js/vendor/sqljs/`, which powers the SQL sandbox.
 
-Live: https://munister.com.ua/modeler/
+Live: https://munister.com/modeler/
 
 ## Features
 - Oracle objects beyond tables: sequences (with `DEFAULT seq.NEXTVAL` wiring), views drawn on the diagram with dependency lines, CHECK constraints with ready-made patterns, virtual columns, tablespaces and RANGE / LIST / HASH / interval partitioning — all imported, generated, diffed into migrations and documented

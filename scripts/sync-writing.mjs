@@ -191,17 +191,17 @@ async function main() {
     headline: p.title,
     datePublished: formatIsoDate(p.date) || undefined,
     author: p.coauthors.length
-      ? [{ '@type': 'Person', name: AUTHOR, url: 'https://munister.com.ua/' },
+      ? [{ '@type': 'Person', name: AUTHOR, url: 'https://munister.com/' },
          ...p.coauthors.map((n) => ({ '@type': 'Person', name: n }))]
-      : { '@type': 'Person', name: AUTHOR, url: 'https://munister.com.ua/' },
+      : { '@type': 'Person', name: AUTHOR, url: 'https://munister.com/' },
     publisher: { '@type': 'Organization', name: 'EPRIS Journal', url: 'https://eprisjournal.com/' },
     url: `https://eprisjournal.com/${p.kind === 'review' ? 'review' : 'article'}/${p.slug}`,
   }));
   const jsonLdObj = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    '@id': 'https://munister.com.ua/writing/#page',
-    url: 'https://munister.com.ua/writing/',
+    '@id': 'https://munister.com/writing/#page',
+    url: 'https://munister.com/writing/',
     name: 'Writing by Viacheslav Munister',
     inLanguage: 'en',
     about: ['Architecture', 'Restoration', 'Cultural heritage', 'Design', 'Visual culture', 'EPRIS digital passport infrastructure'],
