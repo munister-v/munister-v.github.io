@@ -104,6 +104,35 @@ T = {
 "Online shop": ("Negozio online", "Boutique en ligne", "Online-Shop"),
 "Digital bank · iOS and web": ("Banca digitale · iOS e web", "Banque numérique · iOS et web", "Digitalbank · iOS und Web"),
 "More work": ("Altri lavori", "Autres travaux", "Weitere Arbeiten"),
+"Learning platform · App Store": ("Piattaforma di apprendimento · App Store", "Plateforme d’apprentissage · App Store", "Lernplattform · App Store"),
+"Jewellery atelier": ("Atelier di gioielli", "Atelier de joaillerie", "Schmuckatelier"),
+"Publishing · print and web": ("Editoria · stampa e web", "Édition · imprimé et web", "Verlag · Druck und Web"),
+"Creative practice · Milan": ("Studio creativo · Milano", "Pratique créative · Milan", "Kreativpraxis · Mailand"),
+"Object design · EPRIS Objects": ("Design di oggetti · EPRIS Objects", "Design d’objets · EPRIS Objects", "Objektdesign · EPRIS Objects"),
+"Art exhibitions from museums and galleries worldwide: what is on now, every venue on one map, a day planner with walking and transit times, a poster scanner and plans shared with friends. No ads, no tracking.": (
+    "Mostre d’arte di musei e gallerie di tutto il mondo: cosa è in corso adesso, ogni sede su un’unica mappa, un pianificatore della giornata con tempi a piedi e coi mezzi, uno scanner di locandine e programmi condivisi con gli amici. Niente pubblicità, niente tracciamento.",
+    "Les expositions des musées et galeries du monde entier : ce qui est à l’affiche, chaque lieu sur une seule carte, un planificateur de journée avec trajets à pied et en transports, un scanner d’affiches et des plans partagés avec des amis. Sans publicité, sans suivi.",
+    "Kunstausstellungen aus Museen und Galerien weltweit: was gerade läuft, jeder Ort auf einer Karte, ein Tagesplaner mit Geh- und ÖPNV-Zeiten, ein Plakatscanner und mit Freunden geteilte Pläne. Keine Werbung, kein Tracking."),
+"A workspace for language teachers: live lesson boards, worksheets, over eighty classroom games, homework and notes on every student. Web, iPhone and iPad; students never pay.": (
+    "Uno spazio di lavoro per insegnanti di lingue: lavagne di lezione in tempo reale, schede di lavoro, oltre ottanta giochi per la classe, compiti e note su ogni studente. Web, iPhone e iPad; gli studenti non pagano mai.",
+    "Un espace de travail pour les enseignants de langues : tableaux de cours en direct, fiches d’exercices, plus de quatre-vingts jeux de classe, devoirs et notes sur chaque élève. Web, iPhone et iPad ; les élèves ne paient jamais.",
+    "Ein Arbeitsplatz für Sprachlehrkräfte: Live-Unterrichtstafeln, Arbeitsblätter, über achtzig Klassenspiele, Hausaufgaben und Notizen zu jedem Lernenden. Web, iPhone und iPad; Lernende zahlen nie."),
+"A site for an atelier of lab-grown diamond jewellery: collection rooms with live 3D rings built from the workshop’s own drawings, a catalogue the atelier edits itself, consultation booking, a loyalty club and five languages.": (
+    "Il sito di un atelier di gioielli con diamanti coltivati in laboratorio: sale delle collezioni con anelli 3D dal vivo costruiti sui disegni del laboratorio, un catalogo che l’atelier modifica da sé, prenotazione di consulenze, un club fedeltà e cinque lingue.",
+    "Le site d’un atelier de joaillerie en diamants de laboratoire : salles de collection avec bagues 3D en direct construites d’après les dessins de l’atelier, un catalogue que l’atelier modifie lui-même, prise de rendez-vous, un club de fidélité et cinq langues.",
+    "Eine Website für ein Atelier für Schmuck mit im Labor gezüchteten Diamanten: Kollektionsräume mit live dargestellten 3D-Ringen nach den eigenen Zeichnungen der Werkstatt, ein Katalog, den das Atelier selbst pflegt, Beratungstermine, ein Treueclub und fünf Sprachen."),
+"Books, exhibition catalogues, artist albums and special issues, from the manuscript to print. Every issue also opens on the web as a book you can leaf through.": (
+    "Libri, cataloghi di mostre, album d’artista e numeri speciali, dal manoscritto alla stampa. Ogni numero si apre anche sul web come un libro da sfogliare.",
+    "Livres, catalogues d’exposition, albums d’artistes et numéros spéciaux, du manuscrit à l’impression. Chaque numéro s’ouvre aussi sur le web comme un livre que l’on feuillette.",
+    "Bücher, Ausstellungskataloge, Künstleralben und Sonderausgaben, vom Manuskript bis zum Druck. Jede Ausgabe lässt sich auch im Web wie ein Buch durchblättern."),
+"An independent practice across art, architecture, design and culture: curatorial and exhibition concepts, art for spaces and editorial work. Based in Milan, working internationally.": (
+    "Uno studio indipendente tra arte, architettura, design e cultura: concetti curatoriali e espositivi, arte per gli spazi e lavoro editoriale. Con sede a Milano, attivo a livello internazionale.",
+    "Une pratique indépendante entre art, architecture, design et culture : concepts curatoriaux et d’exposition, art pour les espaces et travail éditorial. Basée à Milan, active à l’international.",
+    "Eine unabhängige Praxis zwischen Kunst, Architektur, Design und Kultur: kuratorische und Ausstellungskonzepte, Kunst für Räume und redaktionelle Arbeit. Mit Sitz in Mailand, international tätig."),
+"A low table carved from one block of travertine, with the owner’s DNA written into it as bent lines: in the stone, in the porcelain and on the glass. Turn the glass and the face ripples; warm it and the code shows.": (
+    "Un tavolo basso scolpito da un unico blocco di travertino, con il DNA del proprietario scritto come linee curve: nella pietra, nella porcellana e sul vetro. Ruota il vetro e il volto ondeggia; scaldalo e il codice appare.",
+    "Une table basse taillée dans un seul bloc de travertin, où l’ADN du propriétaire est inscrit en lignes courbes : dans la pierre, la porcelaine et le verre. Tournez le verre et le visage ondule ; réchauffez-le et le code apparaît.",
+    "Ein niedriger Tisch aus einem einzigen Travertinblock, in den die DNA des Besitzers als gebogene Linien geschrieben ist: im Stein, im Porzellan und im Glas. Dreht man das Glas, wellt sich das Gesicht; wärmt man es, erscheint der Code."),
 "A fashion shop with a catalogue by brand, sizes with live stock, quantity limits, delivery terms and one-tap payment with a TaxTech card.": (
     "Un negozio di moda con catalogo per marchio, taglie con giacenze in tempo reale, limiti di quantità, condizioni di consegna e pagamento con un tocco tramite carta TaxTech.",
     "Une boutique de mode avec un catalogue par marque, des tailles au stock en temps réel, des quantités limitées, les conditions de livraison et le paiement en un geste avec une carte TaxTech.",
