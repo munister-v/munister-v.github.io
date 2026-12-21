@@ -6,11 +6,12 @@ def ph(f,alt,cls="phone",lazy=True): return f'<img class="{cls}" src="/architect
 def feat(sec,i):
     pics=''.join(ph(f,sec['eyebrow'],"phone"+(" second" if k else "")) for k,f in enumerate(sec['pics']))
     cls="feature"+(" pair" if len(sec['pics'])>1 else (" flip" if i%2 else ""))
+    cls+=" t-"+["charta","stone","nox","charta","caerulea","stone"][i%6]
     dl=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in sec['dl'])
-    return f'<section class="{cls}"><div class="pic">{pics}</div><div class="txt"><p class="eyebrow">{sec["eyebrow"]}</p><h2>{sec["h2"]}</h2><p class="intro">{sec["intro"]}</p><dl>{dl}</dl></div></section>'
+    return f'<section class="{cls}"><div class="pic">{pics}</div><div class="txt"><p class="eyebrow">{sec["eyebrow"]}</p><h2>{sec["h2"]}</h2><p class="sec-intro">{sec["intro"]}</p><dl>{dl}</dl></div></section>'
 pre=L['prefix']
 html=f'''<!DOCTYPE html>
-<html lang="{L['lang']}" class="irpin-night">
+<html lang="{L['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,8 +25,8 @@ html=f'''<!DOCTYPE html>
 <link rel="icon" href="/architectura/img/icon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/architectura/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/architectura/img/icon-180.png" sizes="180x180">
-<meta name="theme-color" content="#0f0d0b">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="apple-itunes-app" content="app-id=6816227873">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://munister.com{pre}">
@@ -38,11 +39,13 @@ html=f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://munister.com/architectura/img/og.jpg">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"Architectura: Italy Drawn","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://munister.com"+pre,"downloadUrl":STORE,"installUrl":STORE,"image":"https://munister.com/architectura/img/icon-512.png","screenshot":"https://munister.com/architectura/img/og.jpg","description":L['desc'],"inLanguage":["en","ru","it"],"author":{"@type":"Person","name":"Viacheslav Munister","url":"https://munister.com/"},"publisher":{"@type":"Organization","name":"EPRIS Journal","url":"https://eprisjournal.com/"}},ensure_ascii=False)}</script>
-<link rel="stylesheet" href="/munister.css?v=55">
-<link rel="stylesheet" href="/irpin/irpin.css?v=9">
-<style>.irpin .phone{{aspect-ratio:780/1624;height:auto}}.irpin .hero .app-icon{{border-radius:20px}}</style>
+<link rel="stylesheet" href="/munister.css?v=59">
+<link rel="stylesheet" href="/theme.css?v=23">
+<link rel="stylesheet" href="/irpin/irpin.css?v=10">
+<link rel="stylesheet" href="/architectura/arch.css?v=1">
+<link rel="preload" href="/fonts/cousine-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="th">
 <a class="skip" href="#main">{L['skip']}</a>
 <header class="site-head">
   <a class="wordmark" href="{L['home']}">Munister</a>
@@ -53,22 +56,22 @@ html=f'''<!DOCTYPE html>
   </button>
 </header>
 <main class="site-main" id="main">
-<div class="shell irpin">
+<div class="shell irpin arch">
 <nav class="subnav" aria-label="Architectura"><a class="app-name" href="{pre}"><img src="/architectura/img/icon-180.png" alt="" width="26" height="26">Architectura</a><div class="sublinks"><a class="home" href="{pre}" aria-current="page">{L['app']}</a><a href="https://museum.eprisjournal.com/architectura/privacy/"><span class="l">{L['privacy']}</span><span class="s">{L['privacy_s']}</span></a><a href="https://museum.eprisjournal.com/"><span class="l">{L['support']}</span><span class="s">{L['support']}</span></a></div><a class="lang" href="{L['other']}" hreflang="{L['other_lang']}" lang="{L['other_lang']}">{L['other_label']}</a></nav>
   <section class="hero">
     <div class="hero-txt">
       <img class="app-icon" src="/architectura/img/icon-512.png" alt="" width="84" height="84">
       <h1>Architectura: Italy Drawn</h1>
       <p class="slogan">{L['slogan']}</p>
-      <p class="lead">{L['lead']}</p>
-      <div class="cta"><a class="store" href="{STORE}" target="_blank" rel="noopener">{APPLE}<span><small>{L['dl']}</small>App Store</span></a><a class="more" href="https://museum.eprisjournal.com/" target="_blank" rel="noopener">{L['museum']} →</a></div>
+      <p class="hero-lead">{L['lead']}</p>
+      <div class="cta"><a class="store" href="{STORE}" target="_blank" rel="noopener">{APPLE}<span><small>{L['dl']}</small>App Store</span></a><a class="more" href="https://museum.eprisjournal.com/" target="_blank" rel="noopener">{L['museum']}</a></div>
       <p class="fine">{L['fine']}</p>
     </div>
     <div class="hero-pic">{ph('home','Architectura',"phone front",False)}{ph('pantheon-sun','Pantheon',"phone back",False)}</div>
   </section>
   <ul class="facts">{''.join(f'<li><b>{a}</b>{b}</li>' for a,b in L['facts'])}</ul>
   {''.join(feat(s,i) for i,s in enumerate(L['features']))}
-  <section class="block tour-wrap"><h2>{L['tour_h']}</h2><p class="intro">{L['tour_i']}</p><div class="tour">{''.join(f'<article class="tour-card">{ph(f,h)}<div><h3>{h}</h3><p>{p}</p></div></article>' for f,h,p in L['tour'])}</div></section>
+  <section class="block tour-wrap"><h2>{L['tour_h']}</h2><p class="sec-intro">{L['tour_i']}</p><div class="tour">{''.join(f'<article class="tour-card">{ph(f,h)}<div><h3>{h}</h3><p>{p}</p></div></article>' for f,h,p in L['tour'])}</div></section>
   <section class="band"><h2>{L['band_h']}</h2><div class="cols">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in L['band'])}</div></section>
   <section class="block gallery-wrap"><h2>{L['screens']}</h2><div class="gallery">{''.join(f'<figure>{ph(f,c)}<figcaption>{c}</figcaption></figure>' for f,c in L['gallery'])}</div></section>
   <section class="block"><h2>{L['priv_h']}</h2><div class="cols cols3">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in L['priv'])}</div></section>
@@ -79,7 +82,8 @@ html=f'''<!DOCTYPE html>
   </footer>
 </div>
 </main>
-<script src="/munister.js?v=8" defer></script>
+<script src="/site-protection.js?v=1" defer></script>
+<script src="/munister.js?v=11" defer></script>
 </body>
 </html>
 '''
