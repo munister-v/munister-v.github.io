@@ -40,6 +40,12 @@ jobs:
       - name: Sync writing/index.html and the homepage teaser from the live EPRIS content API
         run: node scripts/sync-writing.mjs
 
+      - name: Keep light local copies of the article covers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/venv/bin/python" scripts/build-writing-covers.py
+
       - name: Rebuild the Italian, French and German pages from the refreshed English ones
         run: python3 scripts/build-i18n.py
 
@@ -49,14 +55,14 @@ jobs:
       - name: Commit if changed
         id: commit
         run: |
-          if git diff --quiet -- writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt; then
+          if git diff --quiet -- writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt sitemap.xml; then
             echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "munister-writing-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt
+          git add -A writing/index.html index.html uk/index.html it/index.html fr/index.html de/index.html llms.txt sitemap.xml images/writing
           git commit -m "writing: sync articles from EPRIS Journal [auto]"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

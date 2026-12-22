@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.join(__dirname, '..', 'writing', 'index.html');
 const HOME_FILE = path.join(__dirname, '..', 'index.html');
 const HOME_TEASER_COUNT = 5;
+const SITEMAP = path.join(__dirname, '..', 'sitemap.xml');
 const AUTHOR = 'Viacheslav Munister';
 const API = 'https://api.eprisjournal.com/content?lang=EN';
 
@@ -127,6 +128,22 @@ function formatIsoDate(dateStr) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
+}
+
+// The pages' content is dated by the newest piece: a search engine should see a
+// fresh lastmod when an article arrives, and the same one when nothing changed.
+function touchSitemap(pieces) {
+  const day = formatIsoDate(pieces[0].date);
+  if (!day) return;
+  const before = readFileSync(SITEMAP, 'utf8');
+  let xml = before;
+  for (const page of ['', 'uk/', 'it/', 'fr/', 'de/', 'writing/']) {
+    xml = xml.replace(
+      new RegExp(`(<loc>https://munister\\.com/${page}</loc>\\s*<lastmod>)([^<]*)(</lastmod>)`),
+      (m, a, old, z) => (old < day ? a + day + z : m)
+    );
+  }
+  if (xml !== before) writeFileSync(SITEMAP, xml);
 }
 
 async function main() {
@@ -291,6 +308,10 @@ ${figure}
   const homeHtml = readFileSync(HOME_FILE, 'utf8');
   let homeOut = homeHtml;
   homeOut = homeOut.replace(
+    /(<!-- AUTO:HOME_WRITING_TOTAL:START -->)[\s\S]*?(<!-- AUTO:HOME_WRITING_TOTAL:END -->)/,
+    `$1<b>${total}</b><span>piece${total === 1 ? '' : 's'} in EPRIS Journal</span>$2`
+  );
+  homeOut = homeOut.replace(
     /(<!-- AUTO:HOME_WRITING_NOTE:START -->)[\s\S]*?(<!-- AUTO:HOME_WRITING_NOTE:END -->)/,
     `$1Essays, criticism and interviews in EPRIS Journal. ${spellCount(total)} piece${total === 1 ? '' : 's'}, newest first.$2`
   );
@@ -311,6 +332,7 @@ ${figure}
   }
 
   syncUkHome(pieces, total);
+  touchSitemap(pieces);
 }
 
 // ── Ukrainian homepage teaser (uk/index.html) ──────────────────────────────
@@ -351,6 +373,8 @@ function syncUkHome(pieces, total) {
       </a>`;
   }).join('\n');
   let out = html;
+  out = out.replace(/(<!-- AUTO:HOME_WRITING_TOTAL:START -->)[\s\S]*?(<!-- AUTO:HOME_WRITING_TOTAL:END -->)/,
+    `$1<b>${total}</b><span>${piecesUk(total)} в EPRIS Journal</span>$2`);
   out = out.replace(/(<!-- AUTO:HOME_WRITING_NOTE:START -->)[\s\S]*?(<!-- AUTO:HOME_WRITING_NOTE:END -->)/,
     `$1Есеї, критика та інтервʼю в EPRIS Journal англійською. ${total} ${piecesUk(total)}, від найновіших.$2`);
   out = out.replace(/(<!-- AUTO:HOME_WRITING_CARDS:START -->)[\s\S]*?(<!-- AUTO:HOME_WRITING_CARDS:END -->)/,

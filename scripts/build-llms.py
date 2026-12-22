@@ -55,7 +55,7 @@ def main():
     summary = text(re.search(r'<meta name="description" content="([^"]*)"', home).group(1))
 
     work = []
-    for href, card in re.findall(r'<a class="feat[^"]*" href="([^"]+)"[^>]*>(.*?)</a>', section(home, "work"), re.S):
+    for href, card in re.findall(r'<a class="(?:lead|tile|feat)\b[^"]*" href="([^"]+)"[^>]*>(.*?)</a>', section(home, "work"), re.S):
         name = text(re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S).group(1))
         about = text(re.search(r"<p>(.*?)</p>", card, re.S).group(1))
         work.append(f"- {link(name, absolute(href))}: {about}")
@@ -63,6 +63,13 @@ def main():
     skills = [
         f"- {text(name)}: {text(about)}"
         for name, about in re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", section(home, "competencies"), re.S)
+    ]
+
+    certificates = [
+        f"- {link(text(name), href)} ({text(by)}): {text(about)}"
+        for href, by, name, about in re.findall(
+            r'<a class="cred\b[^"]*" href="([^"]+)".*?<div class="role">(.*?)</div>\s*<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>',
+            section(home, "certificates"), re.S)
     ]
 
     papers = [
@@ -76,7 +83,7 @@ def main():
         for p in structured(read("writing/index.html"), "CollectionPage")["hasPart"]
     ]
 
-    if not (work and skills and papers and pieces):
+    if not (work and skills and certificates and papers and pieces):
         raise SystemExit("build-llms: a section came out empty, llms.txt left as it was")
 
     parts = [
@@ -86,6 +93,7 @@ def main():
         "Contact: munister@outlook.com",
         "## Work\n\n" + "\n".join(work),
         "## Competencies\n\n" + "\n".join(skills),
+        "## Certificates\n\n" + "\n".join(certificates),
         f"## Research papers ({len(papers)})\n\n" + "\n".join(papers),
         f"## Writing in EPRIS Journal ({len(pieces)})\n\n" + "\n".join(pieces),
         "## Pages\n\n" + "\n".join([
@@ -103,7 +111,7 @@ def main():
     out = "\n\n".join(parts) + "\n"
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(out)
-    print(f"llms.txt: {len(work)} works, {len(skills)} competencies, {len(papers)} papers, {len(pieces)} pieces")
+    print(f"llms.txt: {len(work)} works, {len(skills)} competencies, {len(certificates)} certificates, {len(papers)} papers, {len(pieces)} pieces")
 
 
 if __name__ == "__main__":

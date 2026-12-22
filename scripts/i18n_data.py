@@ -45,19 +45,22 @@ T = {
 "Back to the practice": ("Torna alla pratica", "Retour à la pratique", "Zurück zur Praxis"),
 
 # ---- home: meta -----------------------------------------------------------
-"Viacheslav Munister · Applied systems research and digital practice": (
-    "Viacheslav Munister · Ricerca sui sistemi applicati e pratica digitale",
-    "Viacheslav Munister · Recherche en systèmes appliqués et pratique numérique",
-    "Viacheslav Munister · Angewandte Systemforschung und digitale Praxis"),
-"Viacheslav Munister: researcher, product architect and developer. Product strategy, data systems, web platforms and native iOS apps, from discovery to launch.": (
-    "Viacheslav Munister: ricercatore, product architect e sviluppatore. Strategia di prodotto, sistemi di dati, piattaforme web e app iOS native, dalla scoperta al lancio.",
-    "Viacheslav Munister : chercheur, architecte produit et développeur. Stratégie produit, systèmes de données, plateformes web et applications iOS natives, de la découverte au lancement.",
-    "Viacheslav Munister: Forscher, Produktarchitekt und Entwickler. Produktstrategie, Datensysteme, Webplattformen und native iOS-Apps, von der Entdeckung bis zum Launch."),
-"Research, product architecture and software delivery for publishing, education, retail and cultural heritage.": (
-    "Ricerca, architettura di prodotto e sviluppo software per editoria, formazione, retail e patrimonio culturale.",
-    "Recherche, architecture produit et développement logiciel pour l’édition, l’éducation, le commerce et le patrimoine culturel.",
-    "Forschung, Produktarchitektur und Softwareentwicklung für Verlagswesen, Bildung, Einzelhandel und Kulturerbe."),
-"Viacheslav Munister, independent practice": ("Viacheslav Munister, pratica indipendente", "Viacheslav Munister, pratique indépendante", "Viacheslav Munister, unabhängige Praxis"),
+"Viacheslav Munister · Product architect, iOS and web developer": (
+    "Viacheslav Munister · Architetto di prodotto, sviluppatore iOS e web",
+    "Viacheslav Munister · Architecte produit, développeur iOS et web",
+    "Viacheslav Munister · Produktarchitekt, iOS- und Webentwickler"),
+"Viacheslav Munister: product architect, iOS and web developer, researcher. 10 apps on the App Store, web platforms, data systems and 29 peer-reviewed papers.": (
+    "Viacheslav Munister: architetto di prodotto, sviluppatore iOS e web, ricercatore. 10 app sull’App Store, piattaforme web, sistemi di dati e 29 articoli scientifici.",
+    "Viacheslav Munister : architecte produit, développeur iOS et web, chercheur. 10 applications sur l’App Store, plateformes web et 29 articles évalués par les pairs.",
+    "Viacheslav Munister: Produktarchitekt, iOS- und Webentwickler, Forscher. 10 Apps im App Store, Webplattformen, Datensysteme und 29 begutachtete Fachartikel."),
+"Ten apps on the App Store, web platforms, data systems and 29 peer-reviewed papers.": (
+    "Dieci app sull’App Store, piattaforme web, sistemi di dati e 29 articoli scientifici.",
+    "Dix applications sur l’App Store, plateformes web, systèmes de données et 29 articles évalués par les pairs.",
+    "Zehn Apps im App Store, Webplattformen, Datensysteme und 29 begutachtete Fachartikel."),
+"Viacheslav Munister, product architect, iOS and web developer": (
+    "Viacheslav Munister, architetto di prodotto, sviluppatore iOS e web",
+    "Viacheslav Munister, architecte produit, développeur iOS et web",
+    "Viacheslav Munister, Produktarchitekt, iOS- und Webentwickler"),
 
 # ---- home: opening ----------------------------------------------------------
 "Digital systems for research, publishing and operations.": (
@@ -322,10 +325,14 @@ T = {
 
 # ---- research page ------------------------------------------------------------
 "Research · Viacheslav Munister": ("Ricerca · Viacheslav Munister", "Recherche · Viacheslav Munister", "Forschung · Viacheslav Munister"),
-"Peer-reviewed papers by Viacheslav Munister on industrial automation, edge and fog computing, machine learning in measurement systems and digital transformation. 29 publications, 2021–2026, each with a DOI.": (
-    "Articoli sottoposti a revisione paritaria di Viacheslav Munister su automazione industriale, edge e fog computing, machine learning nei sistemi di misura e trasformazione digitale. 29 pubblicazioni, 2021–2026, ciascuna con un DOI.",
-    "Articles évalués par les pairs de Viacheslav Munister sur l’automatisation industrielle, l’edge et le fog computing, l’apprentissage automatique dans les systèmes de mesure et la transformation numérique. 29 publications, 2021–2026, chacune avec un DOI.",
-    "Begutachtete Beiträge von Viacheslav Munister zu industrieller Automatisierung, Edge und Fog Computing, maschinellem Lernen in Messsystemen und digitaler Transformation. 29 Veröffentlichungen, 2021–2026, jeweils mit DOI."),
+"29 peer-reviewed papers by Viacheslav Munister, 2021–2026: industrial automation, edge and fog computing, machine learning in measurement. Each with a DOI.": (
+    "29 articoli scientifici di Viacheslav Munister, 2021–2026: automazione industriale, edge e fog computing, machine learning nelle misure. Tutti con DOI.",
+    "29 articles évalués par les pairs de Viacheslav Munister, 2021–2026 : automatisation industrielle, edge et fog computing, apprentissage automatique. Avec DOI.",
+    "29 begutachtete Fachartikel von Viacheslav Munister, 2021–2026: industrielle Automatisierung, Edge und Fog Computing, maschinelles Lernen. Alle mit DOI."),
+"Viacheslav Munister · Research on automation and edge computing": (
+    "Viacheslav Munister · Ricerca su automazione ed edge computing",
+    "Viacheslav Munister · Recherche : automatisation et edge computing",
+    "Viacheslav Munister · Forschung zu Automatisierung und Edge Computing"),
 "29 peer-reviewed papers, 2021–2026: industrial automation, edge and fog computing, machine learning in measurement systems.": (
     "29 articoli con revisione paritaria, 2021–2026: automazione industriale, edge e fog computing, machine learning nei sistemi di misura.",
     "29 articles évalués par les pairs, 2021–2026 : automatisation industrielle, edge et fog computing, apprentissage automatique dans les systèmes de mesure.",
@@ -542,6 +549,10 @@ T = {
     "Verifiziertes Abzeichen des Kurses NDG Linux Essentials: Kommandozeile, Dateien und Rechte, Prozesse, Benutzer und Grundlagen der Systemadministration."),
 "Verify on netacad.com": ("Verifica su netacad.com", "Vérifier sur netacad.com", "Auf netacad.com prüfen"),
 "Introduction to Linux (certificate)": ("Introduction to Linux (certificato)", "Introduction to Linux (certificat)", "Introduction to Linux (Zertifikat)"),
+"Certificates": ("Certificati", "Certificats", "Zertifikate"),
+"apps on the App Store": ("app sull’App Store", "applications sur l’App Store", "Apps im App Store"),
+"peer-reviewed papers": ("articoli scientifici", "articles évalués par les pairs", "begutachtete Fachartikel"),
+"pieces in EPRIS Journal": ("contributi su EPRIS Journal", "textes dans EPRIS Journal", "Beiträge im EPRIS Journal"),
 "Prometheus · The Linux Foundation": ("Prometheus · The Linux Foundation",)*3,
 "Introduction to Linux": ("Introduction to Linux",)*3,
 "Certificate for the Linux Foundation course Introduction to Linux: system concepts, command line, file operations, processes, text processing, networking, bash scripting and local security.": (

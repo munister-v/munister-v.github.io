@@ -242,10 +242,15 @@ def sitemap():
             block = re.sub(r"\s*<xhtml:link[^>]*/>", "", m.group(0))
             block = block.replace("</url>", "\n    " + alts(page) + "\n  </url>")
             s = s.replace(m.group(0), block)
+    # a translation is rebuilt together with its English page, so it carries the same date
+    def dated(page):
+        m = re.search(re.escape(f"<loc>{SITE}{url_for('en', page)}</loc>") + r"\s*(<lastmod>[^<]*</lastmod>)", s)
+        return f"\n    {m.group(1)}" if m else ""
+
     rows = []
     for lang in ("it", "fr", "de"):
         for page in PAGES:
-            rows.append(f"  <url>\n    <loc>{SITE}{url_for(lang, page)}</loc>\n    {alts(page)}\n  </url>")
+            rows.append(f"  <url>\n    <loc>{SITE}{url_for(lang, page)}</loc>{dated(page)}\n    {alts(page)}\n  </url>")
     block = "\n  <!-- i18n:start -->\n" + "\n".join(rows) + "\n  <!-- i18n:end -->"
     s = s.replace("</urlset>", block + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
