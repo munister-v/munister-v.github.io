@@ -549,10 +549,6 @@ T = {
     "Verifiziertes Abzeichen des Kurses NDG Linux Essentials: Kommandozeile, Dateien und Rechte, Prozesse, Benutzer und Grundlagen der Systemadministration."),
 "Verify on netacad.com": ("Verifica su netacad.com", "Vérifier sur netacad.com", "Auf netacad.com prüfen"),
 "Introduction to Linux (certificate)": ("Introduction to Linux (certificato)", "Introduction to Linux (certificat)", "Introduction to Linux (Zertifikat)"),
-"Certificates": ("Certificati", "Certificats", "Zertifikate"),
-"apps on the App Store": ("app sull’App Store", "applications sur l’App Store", "Apps im App Store"),
-"peer-reviewed papers": ("articoli scientifici", "articles évalués par les pairs", "begutachtete Fachartikel"),
-"pieces in EPRIS Journal": ("contributi su EPRIS Journal", "textes dans EPRIS Journal", "Beiträge im EPRIS Journal"),
 "Prometheus · The Linux Foundation": ("Prometheus · The Linux Foundation",)*3,
 "Introduction to Linux": ("Introduction to Linux",)*3,
 "Certificate for the Linux Foundation course Introduction to Linux: system concepts, command line, file operations, processes, text processing, networking, bash scripting and local security.": (

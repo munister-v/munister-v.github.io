@@ -62,14 +62,13 @@ def main():
 
     skills = [
         f"- {text(name)}: {text(about)}"
-        for name, about in re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", section(home, "competencies"), re.S)
+        for name, about in re.findall(r'<div class="competency">\s*<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', section(home, "competencies"), re.S)
     ]
 
     certificates = [
         f"- {link(text(name), href)} ({text(by)}): {text(about)}"
         for href, by, name, about in re.findall(
-            r'<a class="cred\b[^"]*" href="([^"]+)".*?<div class="role">(.*?)</div>\s*<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>',
-            section(home, "certificates"), re.S)
+            r'<a class="cert-tile" href="([^"]+)".*?<span class="mono eyebrow">(.*?)</span><h3>(.*?)</h3><p>(.*?)</p>', home, re.S)
     ]
 
     papers = [
