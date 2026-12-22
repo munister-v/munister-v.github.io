@@ -55,7 +55,7 @@ def phones(name, back, front, flip=False, size=(1400, 1000)):
 
 phones("cassiopeia", "ph/cass-map.webp", "ph/cass.webp")
 phones("teleepris", "ph/tele1.webp", "ph/tele2.webp")
-phones("taxtech", "ph/tax2.webp", "ph/tax1.webp", flip=True)
+# taxtech has its own picture with Lupo: scripts/build-card-taxtech.py
 phones("architectura", "ph/arch-siena.webp", "ph/arch-home.webp", flip=True)
 
 c = Image.new("RGBA", (1400, 1000), (0, 0, 0, 0))
