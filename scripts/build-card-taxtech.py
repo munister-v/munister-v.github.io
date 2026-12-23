@@ -4,19 +4,20 @@
     python3 scripts/build-card-taxtech.py PHONE.webp LUPO_DIR
 
 PHONE.webp is the app's home screen framed with epris-studio/scripts/frame-phones.py. LUPO_DIR is
-web/src/landing/lupo of the bank's repository (github.com/munister-v/taxtech); the boxes below are the ones
-in its lupoBoxes.ts. After a new picture raise ?v= of cards/taxtech in the five home pages.
+web/src/landing/lupo of the bank's repository (github.com/munister-v/taxtech); his boxes are read from
+lupoBoxes.ts next to it. After a new picture raise ?v= of cards/taxtech in the five home pages.
 """
 import os
+import re
 import sys
 from PIL import Image, ImageFilter
 
 PHONE, LUPO = sys.argv[1], sys.argv[2]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images", "cards")
 SIZE = (1400, 1000)
-# left, top, width, height of each layer in Lupo's square frame, percent
-BOX = {"tail": (48.14, 39.435, 49.851, 52.679), "body": (14.807, 56.994, 56.25, 43.006),
-       "laugh": (19.643, 6.845, 56.473, 62.128)}
+# left, top, width, height of each layer in Lupo's square frame, percent: they come with the layers
+with open(os.path.join(LUPO, "..", "lupoBoxes.ts")) as f:
+    BOX = {k: tuple(float(x) for x in v.split(",")) for k, v in re.findall(r"^  (\w+): \[([^\]]+)\]", f.read(), re.M)}
 
 
 def load(path):
