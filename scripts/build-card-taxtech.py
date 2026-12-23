@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the picture of the TaxTech card: the app on an iPhone and Lupo, the bank's wolf cub, leaning out from behind it.
+"""Draws the picture of the TaxTech card: night Rome, the app on an iPhone and Lupo, the bank's wolf cub, leaning out from behind it.
 
     python3 scripts/build-card-taxtech.py PHONE.webp LUPO_DIR
 
@@ -46,7 +46,19 @@ def lupo(size):
     return frame
 
 
-card = Image.new("RGBA", SIZE, (0, 0, 0, 0))
+def rome():
+    """Night Rome, the sky the app opens on: mirrored so the dome stands clear of the phone and Lupo, its top fading
+    into the card's own ground (theme.css, .lead--taxtech)."""
+    pic = load(os.path.join(LUPO, "..", "..", "..", "..", "ios", "Kopiyka", "Resources", "rome-night.webp"))
+    pic = pic.transpose(Image.FLIP_LEFT_RIGHT).resize((2100, 2100), Image.LANCZOS).crop((76, 339, 76 + SIZE[0], 339 + SIZE[1]))
+    fade = Image.linear_gradient("L").resize((SIZE[0], 260))
+    alpha = Image.new("L", SIZE, 255)
+    alpha.paste(fade, (0, 0))
+    pic.putalpha(alpha)
+    return pic
+
+
+card = rome()
 card.alpha_composite(lupo(930).crop((0, 0, 930, SIZE[1] - 95)), (440, 95))
 place(card, load(PHONE), 90, 40, 580, 110)
 place(card, load(os.path.join(LUPO, "grip.webp")).rotate(-90, expand=True), 612, 812, 118, 90)  # his paw on the edge
