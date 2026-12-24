@@ -231,10 +231,10 @@ T = {
     "Cover des Romans Sunset of the Midnight Sun: ein Augenpaar zwischen den Wörtern des Titels auf rosa Grund"),
 "Sunset of the Midnight Sun": ("Sunset of the Midnight Sun", "Sunset of the Midnight Sun", "Sunset of the Midnight Sun"),
 "Messenger · iOS and web": ("Messenger · iOS e web", "Messagerie · iOS et web", "Messenger · iOS und Web"),
-"Direct chats and groups, voice calls, voice notes, files and news channels, with every message encrypted on the device.": (
-    "Chat dirette e gruppi, chiamate vocali, messaggi vocali, file e canali di notizie, con ogni messaggio cifrato sul dispositivo.",
-    "Conversations directes et groupes, appels vocaux, messages vocaux, fichiers et canaux d’actualités, chaque message étant chiffré sur l’appareil.",
-    "Direkte Chats und Gruppen, Sprachanrufe, Sprachnachrichten, Dateien und Nachrichtenkanäle, jede Nachricht auf dem Gerät verschlüsselt."),
+"Direct chats and groups, voice calls, voice notes, files and news channels, with end-to-end encryption you can turn on.": (
+    "Chat dirette e gruppi, chiamate vocali, messaggi vocali, file e canali di notizie, con crittografia end-to-end attivabile.",
+    "Conversations directes et groupes, appels vocaux, messages vocaux, fichiers et canaux d’actualités, avec un chiffrement de bout en bout à activer.",
+    "Direkte Chats und Gruppen, Sprachanrufe, Sprachnachrichten, Dateien und Nachrichtenkanäle, mit zuschaltbarer Ende-zu-Ende-Verschlüsselung."),
 "EPRIS Messenger": ("EPRIS Messenger", "EPRIS Messenger", "EPRIS Messenger"),
 "Teleepris: the app icon, a blue EPRIS flower on a white tile": (
     "Teleepris: l’icona dell’app, un fiore EPRIS blu su una tessera bianca",
