@@ -54,7 +54,7 @@ def phones(name, back, front, flip=False, size=(1400, 1000)):
 
 
 phones("cassiopeia", "ph/cass-map.webp", "ph/cass.webp")
-phones("teleepris", "ph/tele1.webp", "ph/tele2.webp")
+# teleepris has its own picture with the web app: scripts/build-card-teleepris.py
 # taxtech has its own picture with Lupo: scripts/build-card-taxtech.py
 phones("architectura", "ph/arch-siena.webp", "ph/arch-home.webp", flip=True)
 
