@@ -56,12 +56,8 @@ def phones(name, back, front, flip=False, size=(1400, 1000)):
 phones("cassiopeia", "ph/cass-map.webp", "ph/cass.webp")
 # teleepris has its own picture with the web app: scripts/build-card-teleepris.py
 # taxtech has its own picture with Lupo: scripts/build-card-taxtech.py
+# teached, the wide EPRIS card and the tiles Journal, Daily, Publishing and Studio: scripts/build-card-screens.py
 phones("architectura", "ph/arch-siena.webp", "ph/arch-home.webp", flip=True)
-
-c = Image.new("RGBA", (1400, 1000), (0, 0, 0, 0))
-place(c, load("ph/teached.webp"), 200, 40, 580)
-place(c, load("teach.webp"), 670, 440, 640, shadow=60)
-save(c, "teached", (800, 1400))
 
 m = load("mist.jpg").convert("RGB")
 save(m.resize((1400, round(m.height * 1400 / m.width)), Image.LANCZOS), "mist", (800, 1400))
@@ -78,12 +74,8 @@ def crop(name, img, box):
     save(img.convert("RGB").crop(box).resize(S, Image.LANCZOS), name, (600, 1200))
 
 
-crop("sm-journal", load("site/journal.png"), (0, 0, 1710, 1282))
-crop("sm-daily", load("site/daily.png"), (0, 0, 1710, 1282))
 crop("sm-museum", load("site/museum.png"), (330, 110, 1470, 965))
 crop("sm-go", load("site/go.png"), (0, 70, 1600, 1270))
-crop("sm-publishing", load("site/publishing.png"), (663, 490, 1800, 1343))
-crop("sm-studio", load("site/studio.png"), (0, 0, 1240, 930))
 
 
 def solo(name, phone, ground, glow):
@@ -95,7 +87,6 @@ def solo(name, phone, ground, glow):
     save(c.convert("RGB"), name, (600, 1200))
 
 
-solo("sm-journal-ios", "ph/epris.webp", (226, 221, 212), (244, 241, 235))
 solo("sm-mist-ios", "ph/mist.webp", (126, 128, 108), (176, 178, 156))
 solo("sm-am-ios", "ph/am1.webp", (74, 92, 122), (124, 144, 178))
 
