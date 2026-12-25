@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "irpin"
 BASE = "https://munister.com"
-V = 1  # підняти, коли змінюються look.css чи знімки
+V = 2  # підняти, коли змінюються look.css чи знімки
 MAIL = "munister@outlook.com"
 
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.4 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2ZM14 5.4c.7-.8 1.1-1.9 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>'
@@ -46,10 +46,9 @@ T = {
                 ("Що надсилається", "Лише те, що ви самі вписали: заявка до ЦНАП або звернення про проблему в місті. Заявка видаляється через 30 днів після дати візиту."),
                 ("Реклами й стеження немає", "Жодної аналітики, рекламних ідентифікаторів і сторонніх трекерів.")]),
         last="Встановіть, поки чекаєте на електричку",
-        note="Ірпінь Сіті – незалежний застосунок. Він не належить міській раді, ДТЕК, Укрзалізниці чи «Дії» й не замінює сирен та офіційних сповіщень. Розклади, тарифи й години роботи взято з відкритих джерел.",
         links=[("how/", "Як це працює"), ("support/", "Підтримка")],
         legal=[("privacy/", "Політика конфіденційності"), ("terms/", "Умови використання"), ("licenses/", "Ліцензії")],
-        author=("/uk/", "Вячеслав Муністер"), app="Застосунок",
+        author=("/uk/", "Вʼячеслав Муністер"), app="Застосунок",
         alt=dict(home="Головний екран: електричка до Києва, світло, укриття й відчинені заклади", modes="Транспорт: способи дороги й найближчі виїзди до метро", power="Графік відключень світла",
                  alarm="Тривога: найближче укриття", map="Мапа Ірпеня з будинками за поверховістю", services="Послуги: ЦНАП відчинено до 16:00", wallet="Гаманець", utilities="Комуналка: сума за місяць"),
         faces=[("rylsky", "Максим Рильський"), ("tychyna", "Павло Тичина"), ("dovzhenko", "Олександр Довженко")],
@@ -80,7 +79,6 @@ T = {
                 ("What is sent", "Only what you type in yourself: a service centre booking or a report about a problem in town. A booking is deleted 30 days after the date of the visit."),
                 ("No ads, no tracking", "No analytics, no advertising identifiers and no third-party trackers.")]),
         last="Install it while you wait for the train",
-        note="Irpin City is an independent app. It does not belong to the city council, DTEK, Ukrzaliznytsia or Diia, and it does not replace sirens or official warnings. Timetables, tariffs and opening hours come from open sources.",
         links=[("how/", "How it works"), ("support/", "Support")],
         legal=[("privacy/", "Privacy Policy"), ("terms/", "Terms of Use"), ("licenses/", "Licences")],
         author=("/", "Viacheslav Munister"), app="App",
@@ -235,7 +233,7 @@ def page(l):
 </section>
 </main>
 <footer class="end"><div class="wrap">
-  <div><p>{tie(t["note"])}</p><p>© 2026 <a href="{t["author"][0]}">{e(t["author"][1])}</a></p></div>
+  <p>© 2026 <a href="{t["author"][0]}">{e(t["author"][1])}</a></p>
   <ul>{li(t["links"])}<li><a href="mailto:{MAIL}">{MAIL}</a></li></ul>
   <ul>{li(t["legal"])}</ul>
 </div></footer>
