@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Draws the home page's pictures of TeachEd and of the EPRIS family: the TeachEd card, the wide EPRIS card and
-the tiles Journal, Journal for iPhone, Daily, Publishing and Studio.
+the tiles Journal, Journal for iPhone, Daily, Publishing and Studio; and for /epris/ its phones, the app in
+the contents and the picture for links.
 
-    python3 scripts/build-card-screens.py SRC_DIR [teached hero sm-journal sm-daily sm-journal-ios sm-publishing sm-studio]
+    python3 scripts/build-card-screens.py SRC_DIR [teached hero sm-journal sm-daily sm-journal-ios sm-publishing sm-studio
+                                                   epris-phones epris-inside epris-og]
 
 Without names it draws them all. SRC_DIR holds the sources. Phones, framed, on a transparent ground:
-teached-iphone.png, journal-ios.webp, teleepris.webp, cassiopeia-hayez.webp, cassiopeia-map.webp,
-journal-explore.webp (epris-studio/scripts/frame-phones.py). Pages at 1440x1080, 1.5x: journal.png,
-journal-wide.png, daily.png. teach.png is Teach alone; covers/*.webp are the issues of EPRIS Publishing.
-After a new picture raise its ?v= in the five home pages.
+teached-iphone.png, journal-ios.webp, journal-issue.webp, journal-articles.webp, teleepris.webp,
+cassiopeia-hayez.webp, cassiopeia-map.webp (epris-studio/scripts/frame-phones.py). Pages at 1.5x: journal.png
+(an article, 1200x1060), journal-wide.png (the home page, 1440x1000), daily.png (1200x900). Bare screens
+1320x2868 for /epris/: app-home.png, app-article.png, app-issue.png, daily-screen.png. teach.png is Teach alone;
+covers/*.webp are the issues of EPRIS Publishing.
+After a new picture raise its ?v= in the five home pages, those of /epris/ in build-epris.py.
 """
 import os
 import sys
@@ -66,12 +70,11 @@ def teached():
     save(c, "teached", (800, 1400))
 
 
-def hero():
-    """The wide EPRIS card: an article in the browser, the app and the messenger."""
-    w, h, bar = 1600, 1040, 48
+def window(w, h):
+    """The journal's home page in a browser window."""
+    bar = 48
     page = load("journal-wide.png")
-    top = 194  # below the page's "Back" button
-    page = page.crop((0, top, page.width, top + round(page.width * (h - bar) / w))).resize((w, h - bar), Image.LANCZOS)
+    page = page.crop((0, 0, page.width, round(page.width * (h - bar) / w))).resize((w, h - bar), Image.LANCZOS)
     win = Image.new("RGBA", (w, h), (255, 255, 255, 255))
     d = ImageDraw.Draw(win)
     d.rectangle((0, 0, w, bar), fill=(233, 233, 235))
@@ -85,19 +88,27 @@ def hero():
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 3 - 1, h * 3 - 1), 54, fill=255)
     win.putalpha(mask.resize((w, h), Image.LANCZOS))
     ImageDraw.Draw(win).rounded_rectangle((0, 0, w - 1, h - 1), 18, outline=(0, 0, 0, 46), width=1)
+    return win
+
+
+def hero():
+    """The wide EPRIS card: the journal in the browser, its winter issue in the app and the messenger."""
+    w = 1600
+    win = window(w, 1040)
     c = Image.new("RGBA", (2000, 1184), (0, 0, 0, 0))
     # the shadows end inside the picture: a cut one shows on the card
     place(c, win, 200, 20, w, shadow=60, blur=18, drop=14)
-    for name, x in (("journal-ios", 44), ("teleepris", 1564)):
+    for name, x in (("journal-issue", 44), ("teleepris", 1592)):
         phone = cut(load(name + ".webp"))
-        place(c, phone, x, 1142 - round(phone.height * 392 / phone.width), 392, shadow=85, blur=14, drop=8)
+        # small enough to leave the journal's name in the window uncovered
+        place(c, phone, x, 1142 - round(phone.height * 364 / phone.width), 364, shadow=85, blur=14, drop=8)
     c.save(os.path.join(ROOT, "epris", "img", "hero.webp"), quality=86, method=6)
 
 
-def article(name, x):
-    """The article's picture flush with the tile's top, its title below."""
-    page = load(name + ".png").convert("RGB").crop((x, 218, x + 1868, 1619))
-    save(page.resize(TILE, Image.LANCZOS), "sm-" + name, (600, 1200))
+def page(name, side=0):
+    """The top of the page, flush with the tile; side = how much to leave out left and right."""
+    shot = load(name + ".png").convert("RGB")
+    save(shot.crop((side, 0, shot.width - side, round((shot.width - 2 * side) * 3 / 4))).resize(TILE, Image.LANCZOS), "sm-" + name, (600, 1200))
 
 
 def journal_ios():
@@ -124,13 +135,49 @@ def studio():
     """What the studio designed: Cassiopeia and EPRIS Journal."""
     c = ground((52, 62, 92), (86, 98, 138))
     place(c, load("cassiopeia-map.webp"), 90, 210, 420)
-    place(c, load("journal-explore.webp"), 690, 210, 420)
+    place(c, load("journal-articles.webp"), 690, 210, 420)
     place(c, load("cassiopeia-hayez.webp"), 365, 90, 470)
     save(c.convert("RGB"), "sm-studio", (600, 1200))
 
 
-DRAW = {"teached": teached, "hero": hero, "sm-journal": lambda: article("journal", 130), "sm-daily": lambda: article("daily", 250),
-        "sm-journal-ios": journal_ios, "sm-publishing": publishing, "sm-studio": studio}
+def epris_phones():
+    """The phones of /epris/: the frame is taken from the picture in use, the screen in it is changed."""
+    x, y, w, h = 32, 27, 716, 1557
+    k = 3
+    m = Image.new("L", (w * k, h * k), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * k - 1, h * k - 1), 110 * k, fill=255)
+    m = m.resize((w, h), Image.LANCZOS)
+    for name, src in (("app-home", "app-home"), ("app-article", "app-article"), ("app-issue", "app-issue"), ("daily", "daily-screen")):
+        c = Image.open(os.path.join(ROOT, "epris", "img", "studio-phone.webp")).convert("RGBA")
+        ImageDraw.Draw(c).rounded_rectangle((x - 2, y - 2, x + w + 1, y + h + 1), 112, fill=(10, 10, 12, 255))
+        screen = load(src + ".png").resize((w, h), Image.LANCZOS)
+        iw, ih, iy = (round(v * w / 440) for v in (126, 37, 11))
+        ImageDraw.Draw(screen).rounded_rectangle(((w - iw) // 2, iy, (w + iw) // 2, iy + ih), ih // 2, fill=(0, 0, 0, 255))
+        c.paste(screen, (x, y), m)
+        c.save(os.path.join(ROOT, "epris", "img", name + "-phone.webp"), quality=86, method=6)
+
+
+def epris_inside():
+    """The app in the contents of /epris/."""
+    c = Image.new("RGBA", (600, 750), (235, 232, 228, 255))
+    place(c, cut(load("journal-articles.webp")), 88, 74, 424, shadow=70, blur=22, drop=14)
+    c.convert("RGB").save(os.path.join(ROOT, "epris", "img", "inside", "app.webp"), quality=86, method=6)
+
+
+def epris_og():
+    """The picture for links to /epris/: the word stays, the window and the phone are new."""
+    path = os.path.join(ROOT, "epris", "img", "og.jpg")
+    old = Image.open(path).convert("RGBA")
+    c = Image.new("RGBA", (1200, 630), old.getpixel((4, 4)))
+    c.paste(old.crop((0, 0, 1200, 96)), (0, 0))
+    place(c, window(1600, 1040), 150, 108, 840, shadow=90, blur=22, drop=12)
+    place(c, cut(load("journal-ios.webp")), 826, 176, 262, shadow=110, blur=16, drop=8)
+    c.convert("RGB").save(path, quality=90)
+
+
+DRAW = {"teached": teached, "hero": hero, "sm-journal": lambda: page("journal", 32), "sm-daily": lambda: page("daily"),
+        "sm-journal-ios": journal_ios, "sm-publishing": publishing, "sm-studio": studio,
+        "epris-phones": epris_phones, "epris-inside": epris_inside, "epris-og": epris_og}
 for name in sys.argv[2:] or DRAW:
     DRAW[name]()
     print(name)

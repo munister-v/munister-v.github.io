@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS_V = 8
 IMG = "/epris/img"
+PHONE_V = {"app-home": 2, "app-article": 2, "daily": 2}
 EXT = 'target="_blank" rel="noopener"'
 APP = "https://apps.apple.com/us/app/epris-journal/id6815797964"
 TELE = "https://apps.apple.com/us/app/teleepris/id6835187288"
@@ -48,7 +49,7 @@ T = {
             ("Offline", "A saved piece stays on the phone, photographs and all."),
             ("Advent", "Twenty-four doors in December, from Cyprus to Milan to St Petersburg.")],
      go=[("Download on the App Store", APP)], small="For iPhone and iPad. Free, and reading asks for no account.",
-     cap="Today, an interview and the advent journey", alts=["Today", "An interview", "Advent journey"]),
+     cap="The front page, an interview and the winter issue", alts=["The front page", "An interview", "The winter issue"]),
    "daily": dict(kick="EPRIS Daily", h="Something short, every morning.",
      lede="One show, one object or one building, written up before the day begins.",
      body="A separate edition with its own editor and its own archive.",
@@ -139,7 +140,7 @@ def text_page(sid, d, num):
 
 def screens_plate(cls, files, alts, cap, name, num, kind):
     # экраны в корпусе iPhone (прозрачные углы), одной высоты во всех разделах
-    imgs = "".join(f'<img src="{IMG}/{f}-phone.webp?v=1" alt="{esc(a)}" width="780" height="1611" loading="lazy" decoding="async">'
+    imgs = "".join(f'<img src="{IMG}/{f}-phone.webp?v={PHONE_V.get(f, 1)}" alt="{esc(a)}" width="780" height="1611" loading="lazy" decoding="async">'
                    for f, a in zip(files, alts))
     light = cls in ("dark", "sky")
     return (f'<div class="pg plate {cls}"><figure><div class="screens {kind} rv">{imgs}</div>'
@@ -170,7 +171,7 @@ def build():
     toc = "".join(f'<li><a href="#{k}"><span class="n">{first[k]:02d}</span><span class="t">{esc(s[k]["kick"])}</span></a></li>' for k in order)
     h.append(f'<nav class="toc-sec" aria-labelledby="toc-h"><p class="kick" id="toc-h">{esc(t["contents"])}</p><ol class="toc">{toc}</ol></nav>')
     # письмо и цифры
-    tiles = "".join(f'<li><a href="#{k}"><img src="{IMG}/inside/{k}.webp?v={2 if k == "publishing" else 1}" alt="" width="600" height="750" loading="lazy" decoding="async">'
+    tiles = "".join(f'<li><a href="#{k}"><img src="{IMG}/inside/{k}.webp?v={2 if k in ("publishing", "app") else 1}" alt="" width="600" height="750" loading="lazy" decoding="async">'
                     f'<span><span class="n">{first[k]:02d}</span>{esc(s[k]["kick"].replace("EPRIS ", ""))}</span></a></li>'
                     for k in order[:6])
     letter = "".join(f'<p class="body">{esc(p)}</p>' for p in t["letter"])
@@ -187,7 +188,7 @@ def build():
     sec("journal", text_page("journal", d, n["journal"]),
         image_plate("pale sheet", f"{IMG}/cat/page-04.webp?v=1", 1600, 2263, d["alt"], d["cap"], d["kick"], n["journal"] + 1))
     d = s["app"]
-    sec("app", screens_plate("sky", ["app-home", "app-article", "app-xmas"], d["alts"], d["cap"], d["kick"], n["app"], "three"),
+    sec("app", screens_plate("sky", ["app-home", "app-article", "app-issue"], d["alts"], d["cap"], d["kick"], n["app"], "three"),
         text_page("app", d, n["app"] + 1))
     d = s["daily"]
     sec("daily", text_page("daily", d, n["daily"]),
