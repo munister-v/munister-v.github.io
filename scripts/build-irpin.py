@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Лендинг «Ірпінь Сіті» (/irpin/ і /irpin/uk/) та спільна шапка решти сторінок розділу.
+"""Спільна шапка сторінок розділу «Ірпінь Сіті». Сам лендинг (/irpin/ і /irpin/uk/) збирає scripts/build-irpin-page.py.
 
     python3 scripts/build-irpin.py
 
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "irpin"
 BASE = "https://munister.com"
-V = 2  # підняти, коли змінюються look.css чи знімки
+V = 4  # підняти, коли змінюються look.css чи знімки
 MAIL = "munister@outlook.com"
 
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.4 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2ZM14 5.4c.7-.8 1.1-1.9 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>'
@@ -263,7 +263,6 @@ def dress(path, l):
 if __name__ == "__main__":
     for l in T:
         d = OUT / ("uk" if l == "uk" else "")
-        (d / "index.html").write_text(page(l), encoding="utf-8")
         for sub in ("how", "screens", "privacy", "terms", "licenses", "support", "android"):
             dress(d / sub / "index.html", l)
         print(l, "готово")
