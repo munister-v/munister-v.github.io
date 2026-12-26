@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Draws the home page's pictures of TeachEd and of the EPRIS family: the TeachEd card, the wide EPRIS card and
-the tiles Journal, Journal for iPhone, Daily, Publishing and Studio; and for /epris/ its phones, the app in
+the tiles Journal, Journal for iPhone, Daily, Publishing and Studio, the wide Bellapp card; and for /epris/ its phones, the app in
 the contents and the picture for links.
 
     python3 scripts/build-card-screens.py SRC_DIR [teached hero sm-journal sm-daily sm-journal-ios sm-publishing sm-studio
-                                                   epris-phones epris-inside epris-og]
+                                                   wide-bellapp epris-phones epris-inside epris-og]
 
 Without names it draws them all. SRC_DIR holds the sources. Phones, framed, on a transparent ground:
 teached-iphone.png, journal-ios.webp, journal-issue.webp, journal-articles.webp, teleepris.webp,
 cassiopeia-hayez.webp, cassiopeia-map.webp (epris-studio/scripts/frame-phones.py). Pages at 1.5x: journal.png
 (an article, 1200x1060), journal-wide.png (the home page, 1440x1000), daily.png (1200x900). Bare screens
 1320x2868 for /epris/: app-home.png, app-article.png, app-issue.png, daily-screen.png. teach.png is Teach alone;
-covers/*.webp are the issues of EPRIS Publishing.
+covers/*.webp are the issues of EPRIS Publishing. bellapp-wide.png (1440x892 at 1.5x) and bellapp-phone.webp
+are for the wide Bellapp card.
 After a new picture raise its ?v= in the five home pages, those of /epris/ in build-epris.py.
 """
 import os
@@ -70,10 +71,10 @@ def teached():
     save(c, "teached", (800, 1400))
 
 
-def window(w, h):
-    """The journal's home page in a browser window."""
+def window(w, h, shot="journal-wide.png", address="eprisjournal.com"):
+    """A home page in a browser window; without a name, the journal's."""
     bar = 48
-    page = load("journal-wide.png")
+    page = load(shot)
     page = page.crop((0, 0, page.width, round(page.width * (h - bar) / w))).resize((w, h - bar), Image.LANCZOS)
     win = Image.new("RGBA", (w, h), (255, 255, 255, 255))
     d = ImageDraw.Draw(win)
@@ -82,7 +83,7 @@ def window(w, h):
         d.ellipse((18 + k * 23, 16, 33 + k * 23, 31), fill=colour)
     d.rounded_rectangle((w / 2 - 212, 10, w / 2 + 212, 38), 8, fill=(255, 255, 255))
     font = ImageFont.truetype("/System/Library/Fonts/HelveticaNeue.ttc", 16)
-    d.text((w / 2, 24), "eprisjournal.com", font=font, fill=(90, 90, 94), anchor="mm")
+    d.text((w / 2, 24), address, font=font, fill=(90, 90, 94), anchor="mm")
     win.paste(page, (0, bar))
     mask = Image.new("L", (w * 3, h * 3), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 3 - 1, h * 3 - 1), 54, fill=255)
@@ -103,6 +104,15 @@ def hero():
         # small enough to leave the journal's name in the window uncovered
         place(c, phone, x, 1142 - round(phone.height * 364 / phone.width), 364, shadow=85, blur=14, drop=8)
     c.save(os.path.join(ROOT, "epris", "img", "hero.webp"), quality=86, method=6)
+
+
+def bellapp():
+    """The wide Bellapp card: its first screen in the browser and the automation scheme on a phone."""
+    c = Image.new("RGBA", (2000, 1184), (0, 0, 0, 0))
+    place(c, window(1640, 1064, "bellapp-wide.png", "bellapp.shop"), 40, 20, 1640, shadow=60, blur=18, drop=14)
+    phone = cut(load("bellapp-phone.webp"))
+    place(c, phone, 1530, 1142 - round(phone.height * 430 / phone.width), 430, shadow=85, blur=14, drop=8)
+    save(c, "wide-bellapp", (1000, 2000))
 
 
 def page(name, side=0):
@@ -176,7 +186,7 @@ def epris_og():
 
 
 DRAW = {"teached": teached, "hero": hero, "sm-journal": lambda: page("journal", 32), "sm-daily": lambda: page("daily"),
-        "sm-journal-ios": journal_ios, "sm-publishing": publishing, "sm-studio": studio,
+        "sm-journal-ios": journal_ios, "wide-bellapp": bellapp, "sm-publishing": publishing, "sm-studio": studio,
         "epris-phones": epris_phones, "epris-inside": epris_inside, "epris-og": epris_og}
 for name in sys.argv[2:] or DRAW:
     DRAW[name]()
