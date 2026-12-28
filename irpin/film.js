@@ -26,9 +26,9 @@ const HALF = { no: 'ff', maybe: 'mm', first: 'fo', second: 'of', mfirst: 'mo', m
 let lit = null; const light = (n) => {
   const f = power?.fact, keys = Object.keys(f?.data || {}).map(Number), today = keys.find((k) => Date.now() / 1000 >= k && Date.now() / 1000 < k + 86400), fresh = Date.now() - Date.parse(power?.lastUpdated || 0) < 864e5, names = today ? Object.keys(f.data[today]).map((k) => k.slice(3)).sort() : [];
   box.hidden = !today || !fresh || !names.length; if (box.hidden) { lit = null; return title(head('power'), head('power').plain); }
-  if (!names.includes(mine)) mine = names[0];
+  if (!names.includes(mine)) mine = null;
   if (pick.children.length !== names.length) { pick.innerHTML = names.map((q) => `<button type="button">${safe(q)}</button>`).join(''); [...pick.children].forEach((b) => b.addEventListener('click', () => { mine = b.textContent; try { localStorage.setItem('irpin-queue', mine); } catch {} light(kyiv()); })); }
-  [...pick.children].forEach((b) => b.setAttribute('aria-pressed', b.textContent === mine));
+  [...pick.children].forEach((b) => b.setAttribute('aria-pressed', b.textContent === mine)); $('.day', box).hidden = !mine; if (!mine) { lit = 1; return title(head('power'), head('power').plain); }
   const half = (k) => { const g = f.data[k]?.[`GPV${mine}`]; return g ? Array.from({ length: 24 }, (_, h) => HALF[g[h + 1]] || 'oo').join('') : ''; }, day = half(today), i = Math.floor(n.min / 30), rest = [...(day + half(today + 86400))].slice(i + 1), at = (k) => clock((i + 1 + k) * 30);
   const off = rest.findIndex((c) => c !== 'o'), back = rest.findIndex((c) => c !== 'f'), text = day[i] === 'f' ? (back < 0 ? L.dark : L.off.replace('{x}', val(at(back)))) : day[i] === 'm' ? L.maynow : off < 0 ? L.clear : (rest[off] === 'f' ? L.on : L.may).replace('{x}', val(at(off)));
   lit = day[i] === 'f' ? 0 : 1; title(head('power'), text); const d = $('.day', box); d.setAttribute('aria-label', `${L.day.replace('{q}', mine)}: ${text.replace(/[\u0001\u0002]/g, '')}`); const sig = mine + day + i; if (d.sig !== sig) { d.sig = sig; d.innerHTML = [...day].map((c, k) => `<i class="${c}${k === i ? ' now' : ''}"></i>`).join('') + [0, 6, 12, 18, 24].map((h) => `<b style="--h:${h}">${h}</b>`).join(''); }
@@ -43,7 +43,7 @@ data('/irpin/city/trains.json?v=1').then((x) => { trains = x?.t; alive(); }); da
 const grid = () => data('https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/kyiv-region.json').then((x) => { power = x || power; alive(); }); grid(); setInterval(grid, 6e5);
 
 // ── шапка: ховається вниз, вертається вгору ──
-{ const top = $('.top'); let was = scrollY; addEventListener('scroll', () => { const d = scrollY - was; if (Math.abs(d) < 6) return; top.classList.toggle('away', d > 0 && scrollY > innerHeight * .25); was = scrollY; }, { passive: true }); top.addEventListener('focusin', () => top.classList.remove('away')); }
+{ const top = $('.top'); let was = scrollY; addEventListener('scroll', () => { const d = scrollY - was; if (Math.abs(d) < 6) return; top.classList.toggle('away', d > 0 && scrollY > innerHeight * .25); top.classList.toggle('past', scrollY > innerHeight * .4); was = scrollY; }, { passive: true }); top.addEventListener('focusin', () => top.classList.remove('away')); }
 
 // ── плівка: стиснуті кадри в пам'яті, розпаковані - лише ті, що поруч ──
 const V = new URL(import.meta.url).searchParams.get('v') || 1, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, thrift = navigator.connection?.saveData;
@@ -55,7 +55,7 @@ class Reel {
   order() { const o = [], s = new Set(), add = (i) => { if (!s.has(i)) { s.add(i); o.push(i); } }; add(0); add(this.n - 1); for (const k of [8, 4, 2, 1]) for (let i = 0; i < this.n; i += k) add(i); return o; }
   near(i) { for (let d = 0; d < this.n; d++) { if (this.bmp[i - d]) return i - d; if (this.bmp[i + d]) return i + d; } return -1; }
 }
-const SCREENS = ['home', 'modes', 'map', 'services', 'bill'];
+const SCREENS = ['modes', 'services', 'bill', 'map'];
 const VS = `#version 300 es
 in vec2 p;out vec2 q;void main(){q=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 const FS = `#version 300 es
@@ -140,8 +140,8 @@ const start = async () => {
   // сцена → два сусідні кадри, частка між ними
   let glow = null; const pick = (s, p) => {
     if (s.name === 'power' && lit !== null) { const g = glow ?? lit; p = mix(.50 + .06 * p, .93 + .07 * p, g * g * (3 - 2 * g)); }
-    const r = reels[s.name], x = clamp(mix(s.from, s.to, p) * (r.n - 1) + (r.idle || 0) * (1 - Math.cos(time * .19)) * (p < .5 ? 1 : -1) * Math.min(1, Math.abs(p - .5) * 6 + .0), 0, r.n - 1), was = pos[s.name] ?? x; pos[s.name] = x; if (Math.abs(x - was) > .001) lead = x > was ? 1 : -1; const el = time - (r.at ?? time); r.at = time; r.pace = mix(r.pace || 0, el ? Math.abs(x - was) / el : 0, .3); want(r, x, lead, r.pace); r.calm = clamp((r.calm || 0) + el * (Math.abs(x - was) < .0008 ? 1.8 : -6), 0, 1); const y = r.calm === 1 ? Math.round(x) : mix(x, Math.round(x), step(0, 1, r.calm)), i = Math.floor(y), f = y - i, a = r.near(i); if (a < 0) return null; const b = r.bmp[i + 1] && a === i ? i + 1 : a, H = r.quad && r.quad[a];
-    return { r, x: y, f: [layer(r, a), layer(r, Math.min(b, r.n - 1))], m: b === a ? 0 : step(.2, .8, f), M: cover(r), H: H ? homo(H) : null, tw: r.tw || 0, w: [r.water ? mix(r.water[0], r.water[1], x / (r.n - 1)) : 0, r.wave ?? .012] };
+    const r = reels[s.name], x = clamp(mix(s.from, s.to, p) * (r.n - 1) + (r.idle || 0) * (1 - Math.cos(time * .19)) * (p < .5 ? 1 : -1) * Math.min(1, Math.abs(p - .5) * 6 + .0), 0, r.n - 1), was = pos[s.name] ?? x; pos[s.name] = x; if (Math.abs(x - was) > .001) lead = x > was ? 1 : -1; const el = time - (r.at ?? time); r.at = time; r.pace = mix(r.pace || 0, el ? Math.abs(x - was) / el : 0, .3); want(r, x, lead, r.pace); r.calm = clamp((r.calm || 0) + el * (Math.abs(x - was) < .0008 ? 1.8 : -6), 0, 1); const y = r.calm === 1 ? Math.round(x) : mix(x, Math.round(x), step(0, 1, r.calm)), i = Math.floor(y), f = y - i, a = r.near(i); if (a < 0) return null; const b = r.bmp[i + 1] && a === i ? i + 1 : a, m = b === a ? 0 : step(.2, .8, f), H = r.quad && r.quad[a].map((c, k) => c.map((v, l) => mix(v, r.quad[b][k][l], m)));
+    return { r, x: y, f: [layer(r, a), layer(r, Math.min(b, r.n - 1))], m, M: cover(r), H: H ? homo(H) : null, tw: r.tw || 0, w: [r.water ? mix(r.water[0], r.water[1], x / (r.n - 1)) : 0, r.wave ?? .012] };
   };
   const bind = (k, o, lit) => { gl.uniform4f(U[k], ...o.M); gl.uniform2f(U['f' + k], ...o.f); gl.uniform1f(U['m' + k], o.m); gl.uniform1f(U['tw' + k], o.tw); gl.uniform2f(U['w' + k], ...o.w); gl.uniform1f(U['scr' + k], o.H && showing[0] ? 1 + lit : 0); gl.uniformMatrix3fv(U['h' + k], false, o.H || [1, 0, 0, 0, 1, 0, 0, 0, 1]); };
 
@@ -153,7 +153,7 @@ const start = async () => {
     const up = Math.round(clamp(scrollY - end, 0, vh)); if (up !== lift) { lift = up; cv.style.transform = shade.style.transform = up ? `translateY(${-up}px)` : ''; }
     if (shade.dataset.shot !== s.name) shade.dataset.shot = s.name;
     const p = s.b > s.a ? clamp((y - s.a) / (s.b - s.a)) : 1, cut = n && y > s.b ? clamp((y - s.b) / (n.a - s.b)) : 0, same = n && n.name === s.name && Math.abs(n.from - s.to) < .01;
-    const near2 = scenes[i + 1]; if (near2 && near2.name !== s.name) unpack(reels[near2.name], 0);
+    const near2 = scenes[i + 1]; if (near2 && near2.name !== s.name) unpack(reels[near2.name], near2.name === 'power' && lit !== null ? Math.round((lit ? .93 : .5) * (reels.power.n - 1)) : 0);
     // телефон: який знімок на екрані
     const ph = scenes.find((q) => q.tabs.length); if (ph) { const k = y < ph.a ? 0 : Math.min(ph.tabs.length - 1, Math.floor(clamp((y - ph.a) / (ph.b - ph.a + 1)) * ph.tabs.length)); if (k !== tab) { tab = k; } ph.tabs.forEach((el, j) => el.classList.toggle('on', j === k)); if (Math.abs(i - scenes.indexOf(ph)) < 4 || showing[0]) { const w = SCREENS[tab]; if (!showing[0]) { hang(0, w) && hang(1, w); } else if (showing[1] !== w && scr === 0) { if (hang(1, w)) scr = .001; } if (scr > 0) { scr = Math.min(1, scr + dt * 3.2); if (scr === 1) { const old = showing[1]; hang(0, old); scr = 0; } } SCREENS.forEach(picture); } }
     const A = pick(s, p); if (!A) return; rest = Math.abs(scrollY - y) < .5 ? rest + dt : 0; const calmed = rest > .12, goal = calmed ? +(cut > .5) : step(.14, .86, cut);
