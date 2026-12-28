@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Лендинг «Ірпінь Сіті»: ніч над містом. /irpin/ і /irpin/uk/.
+"""Лендинг «Ірпінь Сіті»: місто-макет, знятий як кіно. /irpin/ і /irpin/uk/.
 
     python3 scripts/build-irpin-page.py
 
-Тексти - тут, вигляд - irpin/flight.css, політ - irpin/flight.js, місто - irpin/city/ (дані: scripts/build-irpin-city.py,
-знімки сцен для першого кадру й браузерів без WebGL2 - irpin/img/flight/). <head> береться з готової сторінки.
+Тексти - тут, вигляд - irpin/film.css, плівка - irpin/film.js, кадри - irpin/film/ (рахує Blender: ~/dev/irpin/tools/maquette,
+пакує pack.py; перший кадр кожної сцени лежить у irpin/film/still/ - для старту й для браузерів без WebGL2). <head> береться з готової сторінки.
 """
 import html
 import re
@@ -12,8 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "irpin"
-V = 1  # підняти, коли змінюються flight.css, flight.js, місто чи знімки
-P = 1  # підняти, коли перезнято сцени
+V = 2  # підняти, коли змінюються film.css, film.js чи кадри
 APPLE = re.search(r"APPLE = '(.*?)'\n", (ROOT / "scripts/build-irpin.py").read_text(encoding="utf-8"))[1]
 e = html.escape
 tie = lambda s: re.sub(r"(?<![\w’'])([\w’']{1,3}) (?=\S)", "\\1\u00a0", e(s, quote=False)).replace(" –", "\u00a0–")
@@ -68,43 +67,43 @@ T = {
 
 def still(name, first=False):
     load = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
-    return (f'<picture class="still"><source media="(max-aspect-ratio:9/10)" srcset="/irpin/img/flight/{name}-s.webp?v={P}">'
-            f'<img src="/irpin/img/flight/{name}.webp?v={P}" alt="" width="1920" height="1200" {load}></picture>')
+    return (f'<picture class="still"><source media="(max-aspect-ratio:68/100)" srcset="/irpin/film/still/{name}-s.webp?v={V}">'
+            f'<img src="/irpin/film/still/{name}.webp?v={V}" alt="" width="1600" height="900" {load}></picture>')
 
 
-def scene(shot, ident, inner, first=False, dim=False, long=False):
-    cls = "scene" + (" long" if long else "") + (" veil" if dim else "")
-    return f'<section class="{cls}" data-shot="{shot}"{f" id={chr(34)}{ident}{chr(34)}" if ident else ""}><div class="pin">{still(shot, first)}{inner}</div></section>'
+def scene(shot, ident, inner, first=False, size="", span=(0, 1)):
+    cls = "scene" + (f" {size}" if size else "")
+    return f'<section class="{cls}" data-shot="{shot}" data-from="{span[0]}" data-to="{span[1]}"{f" id={chr(34)}{ident}{chr(34)}" if ident else ""}><div class="pin">{still(shot + LANG if shot in ('phone', 'room') else shot, first)}{inner}</div></section>'
 
 
 def body(l):
-    t = T[l]
+    global LANG
+    t, LANG = T[l], f'-{l}'
     pill = f'<a class="pill" href="{t["store"]}" rel="noopener">{APPLE}{e(t["ios"])}</a>'
     say = lambda k, extra="": f'<div class="say"><h2>{tie(t[k][0])}</h2><p>{tie(t[k][1])}</p>{extra}</div>'
-    cards = lambda n, alt: f'<img class="card" src="/irpin/img/look/{l}/card-{n}.webp?v=2" alt="{e(alt)}" loading="lazy" decoding="async">'
-    phones = "".join(f'<figure><img src="/irpin/img/look/{l}/{n}.webp?v=2" alt="{e(h)}" width="780" height="1696" loading="lazy" decoding="async"><figcaption><b>{tie(h)}</b>{tie(p)}</figcaption></figure>' for n, h, p in t["app"])
+    tabs = "".join(f'<li><img src="/irpin/img/look/{l}/{n}.webp?v=3" alt="" width="780" height="1696" loading="lazy" decoding="async"><h2>{tie(h)}</h2><p>{tie(p)}</p></li>' for n, h, p in (*t["app"], ("bill", *t["bill"][:2])))
     li = lambda xs: "".join(f'<li><a href="{a}">{e(n)}</a></li>' for a, n in xs)
     b = t["board"]
     return f'''<body>
 <a class="skip" href="#main">{e(t["skip"])}</a>
-<canvas id="town" aria-hidden="true"></canvas>
+<canvas id="town" aria-hidden="true"></canvas><div id="shade"></div>
 <header class="top"><a class="brand" href="{t["path"]}"><img src="/irpin/img/icon-180.png" alt="" width="36" height="36">{e(t["name"])}</a><nav aria-label="{e(t["name"])}">{"".join(f'<a href="{a}">{e(n)}</a>' for a, n in t["nav"])}</nav><a class="lang" href="{t["other"]}" hreflang="{t["code"]}">{e(t["lang"])}</a><a class="pill small" href="{t["store"]}" rel="noopener">{e(t["get"])}</a></header>
 <main id="main">
-{scene("dusk", "", f'<div class="say"><h1>{"".join(f"<span>{tie(x)}</span>" for x in t["h1"])}</h1><p>{tie(t["say"])}</p>{pill}</div>', first=True)}
-{scene("train", "transport", say("train", f'<div class="board" hidden aria-label="{e(b[5])}" data-in="{e(b[2])}" data-far="{e(b[3])}" data-now="{e(b[4])}"><div><h3>{e(b[0])}</h3><ol></ol></div><div><h3>{e(b[1])}</h3><ol></ol></div></div>'))}
-{scene("power", "power", say("power"), long=True)}
-{scene("alarm", "shelter", say("alarm", f'<p class="hint">{tie(t["alarm"][2])} <span class="do"><span class="mouse">{tie(t["alarm"][3])}</span><span class="touch">{tie(t["alarm"][4])}</span></span></p>'), long=True)}
-{scene("map", "map", say("map"))}
-{scene("hall", "services", say("hall"))}
-{scene("walk", "walks", say("walk"), long=True)}
-<section class="scene veil flow" data-shot="over" id="wallet"><div class="app">{phones}<figure class="pair"><div>{cards("power", t["bill"][3])}{cards("utilities", t["bill"][2])}</div><figcaption><b>{tie(t["bill"][0])}</b>{tie(t["bill"][1])}</figcaption></figure></div>
-<div class="lit"><div class="faces">{"".join(f'<img src="/irpin/img/look/{n}.webp?v=2" alt="{e(a)}" width="480" height="600" loading="lazy" decoding="async">' for n, a in zip(("rylsky", "tychyna", "dovzhenko"), t["lit"][2]))}</div><div><h2>{tie(t["lit"][0])}</h2><p>{tie(t["lit"][1])}</p></div></div>
-<div class="quiet"><h2>{tie(t["quiet"][0])}</h2><div>{"".join(f"<p><b>{tie(a)}</b>{tie(p)}</p>" for a, p in t["quiet"][1])}</div></div></section>
-{scene("dawn", "", f'<div class="say"><h2>{tie(t["last"])}</h2>{pill}</div>', long=True)}
+{scene("river", "", f'<div class="say open"><h1>{"".join(f"<span>{tie(x)}</span>" for x in t["h1"])}</h1><p>{tie(t["say"])}</p>{pill}</div>', first=True)}
+{scene("bridge", "transport", say("train", f'<div class="board" hidden aria-label="{e(b[5])}" data-in="{e(b[2])}" data-far="{e(b[3])}" data-now="{e(b[4])}"><div><h3>{e(b[0])}</h3><ol></ol></div><div><h3>{e(b[1])}</h3><ol></ol></div></div>'), size="long")}
+{scene("power", "power", say("power"), size="long")}
+{scene("shelter", "shelter", say("alarm", f'<p class="hint">{tie(t["alarm"][2])} <span class="do"><span class="mouse">{tie(t["alarm"][3])}</span><span class="touch">{tie(t["alarm"][4])}</span></span></p>'))}
+{scene("floors", "map", say("map"), size="long")}
+{scene("hall", "services", say("hall", f'<p class="hint">{e(t["hall"][3])}<br>{e(t["hall"][4])}</p>'))}
+{scene("walk", "walks", say("walk"), size="long")}
+<section class="scene flow" data-shot="walk" data-from="1" data-to="1"><div class="lit"><div class="faces">{"".join(f'<img src="/irpin/img/look/{n}.webp?v=2" alt="{e(a)}" width="480" height="600" loading="lazy" decoding="async">' for n, a in zip(("rylsky", "tychyna", "dovzhenko"), t["lit"][2]))}</div><div><h2>{tie(t["lit"][0])}</h2><p>{tie(t["lit"][1])}</p></div></div></section>
+{scene("phone", "wallet", f'<div class="say"><ol class="tabs">{tabs}</ol></div>', size="tour")}
+<section class="scene flow" data-shot="phone" data-from="1" data-to="1"><div class="quiet"><h2>{tie(t["quiet"][0])}</h2><div>{"".join(f"<p><b>{tie(a)}</b>{tie(p)}</p>" for a, p in t["quiet"][1])}</div></div></section>
+{scene("room", "", f'<div class="say"><h2>{tie(t["last"])}</h2>{pill}</div>', size="long")}
 </main>
 <footer><p>© 2026 <a href="{t["author"][0]}">{e(t["author"][1])}</a></p><ul>{li(t["links"])}<li><a href="mailto:munister@outlook.com">munister@outlook.com</a></li></ul><ul>{li(t["legal"])}</ul><p class="osm"><a href="https://www.openstreetmap.org/copyright" rel="noopener">{e(t["osm"])}</a></p></footer>
-<div id="tags" aria-hidden="true"><svg><path/></svg><p class="tag near" data-m="{e(t["alarm"][5])}"><b></b><span></span></p><p class="tag hall"><b>{e(t["hall"][2])}</b><span>{e(t["hall"][3])}<br>{e(t["hall"][4])}</span></p></div>
-<script src="/irpin/flight.js?v={V}" type="module"></script>
+<div id="tags" aria-hidden="true"><svg><path/></svg><p class="tag near" data-m="{e(t["alarm"][5])}"><b></b><span></span></p></div>
+<script src="/irpin/film.js?v={V}" type="module"></script>
 </body>
 </html>
 '''
@@ -115,7 +114,7 @@ for l in T:
     s = f.read_text(encoding="utf-8")
     h = s[:s.index("</head>")]
     h = re.sub(r'\n<link rel="(?:stylesheet|preload)"[^>]*>', "", h).rstrip()
-    h = re.sub(r'(name="theme-color" content=")[^"]+', r"\g<1>#0a1020", h)
-    h += (f'\n<link rel="preload" href="/irpin/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/irpin/flight.css?v={V}">\n</head>\n')
+    h = re.sub(r'(name="theme-color" content=")[^"]+', r"\g<1>#07100f", h)
+    h += (f'\n<link rel="preload" href="/irpin/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/irpin/film.css?v={V}">\n</head>\n')
     f.write_text(h + body(l), encoding="utf-8")
     print(l, len(h + body(l)))
