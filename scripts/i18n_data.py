@@ -11,12 +11,12 @@ T = {
     "Bellapp dans le navigateur, un héron au-dessus de la ville la nuit, et son schéma d’automatisation sur un iPhone",
     "Bellapp im Browser, ein Reiher über der nächtlichen Stadt, und sein Automatisierungsschema auf einem iPhone"),
 "Saint Agnes": ("Saint Agnes", "Saint Agnes", "Saint Agnes"),
-"A fashion shop in stained glass.": ("Un negozio di moda fatto di vetrate.", "Une boutique de mode en vitrail.", "Ein Modeshop aus Buntglas."),
+"A fashion shop like a magazine cover.": ("Un negozio di moda come la copertina di una rivista.", "Une boutique de mode comme une couverture de magazine.", "Ein Modeshop wie ein Magazincover."),
 "Open the shop": ("Apri il negozio", "Voir la boutique", "Shop öffnen"),
-"Saint Agnes, an online fashion shop whose first screen is a stained-glass window of winter coats, in the browser and on an iPhone": (
-    "Saint Agnes, un negozio di moda online che si apre con una vetrata di giacche invernali, nel browser e su un iPhone",
-    "Saint Agnes, une boutique de mode en ligne qui s’ouvre sur un vitrail de manteaux d’hiver, dans le navigateur et sur un iPhone",
-    "Saint Agnes, ein Online-Modeshop, der mit einem Buntglasfenster aus Winterjacken beginnt, im Browser und auf einem iPhone"),
+"Saint Agnes, an online fashion shop whose first screen is a magazine cover: a model between the giant letters of the name, in the browser and on an iPhone": (
+    "Saint Agnes, un negozio di moda online che si apre come la copertina di una rivista: una modella tra le lettere giganti del nome, nel browser e su un iPhone",
+    "Saint Agnes, une boutique de mode en ligne qui s’ouvre comme une couverture de magazine : une silhouette entre les lettres géantes du nom, dans le navigateur et sur un iPhone",
+    "Saint Agnes, ein Online-Modeshop, der wie ein Magazincover beginnt: ein Model zwischen den riesigen Buchstaben des Namens, im Browser und auf einem iPhone"),
 "Open the catalogue": ("Apri il catalogo", "Ouvrir le catalogue", "Katalog öffnen"),
 'EPRIS Journal in the browser, its winter issue on an iPhone, and the messenger Teleepris': ('EPRIS Journal nel browser, il suo numero invernale su un iPhone e il messenger Teleepris', 'EPRIS Journal dans le navigateur, son numéro d’hiver sur un iPhone et la messagerie Teleepris', 'EPRIS Journal im Browser, seine Winterausgabe auf einem iPhone, dazu der Messenger Teleepris'),
 'Cassiopeia on two iPhones: the map of exhibitions and the Milan feed': ('Cassiopeia su due iPhone: la mappa delle mostre e il feed di Milano', 'Cassiopeia sur deux iPhone : la carte des expositions et le fil de Milan', 'Cassiopeia auf zwei iPhones: die Karte der Ausstellungen und der Feed für Mailand'),
