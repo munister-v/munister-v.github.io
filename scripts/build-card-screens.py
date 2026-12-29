@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Draws the home page's pictures of TeachEd and of the EPRIS family: the TeachEd card, the wide EPRIS card and
-the tiles Journal, Journal for iPhone, Daily, Publishing and Studio, the wide Bellapp card; and for /epris/ its phones, the app in
+the tiles Journal, Journal for iPhone, Daily, Publishing and Studio, the wide cards of Bellapp and Saint Agnes; and for /epris/ its phones, the app in
 the contents and the picture for links.
 
     python3 scripts/build-card-screens.py SRC_DIR [teached hero sm-journal sm-daily sm-journal-ios sm-publishing sm-studio
-                                                   wide-bellapp epris-phones epris-inside epris-og]
+                                                   wide-bellapp wide-agnes epris-phones epris-inside epris-og]
 
 Without names it draws them all. SRC_DIR holds the sources. Phones, framed, on a transparent ground:
 teached-iphone.png, journal-ios.webp, journal-issue.webp, journal-articles.webp, teleepris.webp,
@@ -12,7 +12,7 @@ cassiopeia-hayez.webp, cassiopeia-map.webp (epris-studio/scripts/frame-phones.py
 (an article, 1200x1060), journal-wide.png (the home page, 1440x1000), daily.png (1200x900). Bare screens
 1320x2868 for /epris/: app-home.png, app-article.png, app-issue.png, daily-screen.png. teach.png is Teach alone;
 covers/*.webp are the issues of EPRIS Publishing. bellapp-wide.png (1440x892 at 1.5x) and bellapp-phone.webp
-are for the wide Bellapp card.
+are for the wide Bellapp card, agnes-wide.png and agnes-phone.webp, of the same sizes, for Saint Agnes.
 After a new picture raise its ?v= in the five home pages, those of /epris/ in build-epris.py.
 """
 import os
@@ -115,6 +115,15 @@ def bellapp():
     save(c, "wide-bellapp", (1000, 2000))
 
 
+def agnes():
+    """The wide Saint Agnes card: the shop's window in the browser and, larger, on a phone."""
+    c = Image.new("RGBA", (2000, 1184), (0, 0, 0, 0))
+    place(c, window(1640, 1064, "agnes-wide.png", "shop.munister.com.ua"), 40, 20, 1640, shadow=60, blur=18, drop=14)
+    phone = cut(load("agnes-phone.webp"))
+    place(c, phone, 1450, 1150 - round(phone.height * 520 / phone.width), 520, shadow=95, blur=16, drop=10)
+    save(c, "wide-agnes", (1000, 2000))
+
+
 def page(name, side=0):
     """The top of the page, flush with the tile; side = how much to leave out left and right."""
     shot = load(name + ".png").convert("RGB")
@@ -186,7 +195,7 @@ def epris_og():
 
 
 DRAW = {"teached": teached, "hero": hero, "sm-journal": lambda: page("journal", 32), "sm-daily": lambda: page("daily"),
-        "sm-journal-ios": journal_ios, "wide-bellapp": bellapp, "sm-publishing": publishing, "sm-studio": studio,
+        "sm-journal-ios": journal_ios, "wide-bellapp": bellapp, "wide-agnes": agnes, "sm-publishing": publishing, "sm-studio": studio,
         "epris-phones": epris_phones, "epris-inside": epris_inside, "epris-og": epris_og}
 for name in sys.argv[2:] or DRAW:
     DRAW[name]()
