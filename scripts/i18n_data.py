@@ -12,6 +12,8 @@ T = {
     "Bellapp im Browser, ein Reiher über der nächtlichen Stadt, und sein Automatisierungsschema auf einem iPhone"),
 "Saint Agnes": ("Saint Agnes", "Saint Agnes", "Saint Agnes"),
 "A fashion shop like a magazine cover.": ("Un negozio di moda come la copertina di una rivista.", "Une boutique de mode comme une couverture de magazine.", "Ein Modeshop wie ein Magazincover."),
+"Something about me": ("Qualcosa su di me", "Un peu de moi", "Etwas über mich"),
+"Watch": ("Guarda", "Regarder", "Ansehen"),
 "Open the shop": ("Apri il negozio", "Voir la boutique", "Shop öffnen"),
 "Saint Agnes, an online fashion shop whose first screen is a magazine cover: a model between the giant letters of the name, in the browser and on an iPhone": (
     "Saint Agnes, un negozio di moda online che si apre come la copertina di una rivista: una modella tra le lettere giganti del nome, nel browser e su un iPhone",
