@@ -116,11 +116,12 @@ def bellapp():
 
 
 def agnes():
-    """The wide Saint Agnes card: the shop's window in the browser and, larger, on a phone."""
+    """The wide Saint Agnes card: the shop's cover in the browser and, larger, on a phone."""
     c = Image.new("RGBA", (2000, 1184), (0, 0, 0, 0))
-    place(c, window(1640, 1064, "agnes-wide.png", "shop.munister.com.ua"), 40, 20, 1640, shadow=60, blur=18, drop=14)
+    # the phone stands beside the window: the name on the cover is read whole
+    place(c, window(1640, 1064, "agnes-wide.png", "shop.munister.com.ua"), 30, 92, 1460, shadow=60, blur=18, drop=14)
     phone = cut(load("agnes-phone.webp"))
-    place(c, phone, 1450, 1150 - round(phone.height * 520 / phone.width), 520, shadow=95, blur=16, drop=10)
+    place(c, phone, 1464, 1124 - round(phone.height * 506 / phone.width), 506, shadow=95, blur=16, drop=10)
     save(c, "wide-agnes", (1000, 2000))
 
 
