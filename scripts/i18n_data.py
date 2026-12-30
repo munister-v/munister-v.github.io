@@ -400,7 +400,11 @@ T = {
 
 # ---- cv page ------------------------------------------------------------------
 "Viacheslav Munister · CV": ("Viacheslav Munister · CV", "Viacheslav Munister · CV", "Viacheslav Munister · Lebenslauf"),
-"CV of Viacheslav Munister — writer, heritage researcher and digital maker working across archives, editorial systems, digital art and product delivery.": (
+"Viacheslav Munister · CV: product, writing, iOS development": (
+    "Viacheslav Munister · CV: prodotto, scrittura, sviluppo iOS",
+    "Viacheslav Munister · CV : produit, écriture, développement iOS",
+    "Viacheslav Munister · Lebenslauf: Produkt, Texte, iOS-Entwicklung"),
+"CV of Viacheslav Munister: writer, heritage researcher and digital maker working across archives, editorial systems, digital art and product delivery.": (
     "CV di Viacheslav Munister: autore, ricercatore del patrimonio e creatore digitale tra archivi, sistemi editoriali, arte digitale e sviluppo di prodotto.",
     "CV de Viacheslav Munister : auteur, chercheur en patrimoine et créateur numérique entre archives, systèmes éditoriaux, art numérique et développement de produit.",
     "Lebenslauf von Viacheslav Munister: Autor, Kulturerbe-Forscher und digitaler Macher zwischen Archiven, Redaktionssystemen, digitaler Kunst und Produktentwicklung."),

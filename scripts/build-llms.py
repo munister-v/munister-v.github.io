@@ -102,7 +102,9 @@ def main():
             f"- {link('CV', SITE + '/cv.html')}: also as {link('PDF', SITE + '/Viacheslav-Munister-CV.pdf')}",
             f"- {link('Research', SITE + '/research/')}",
             f"- {link('Writing', SITE + '/writing/')}",
-            f"- {link('Courses', SITE + '/course/')}",
+            f"- {link('Databases and Data Warehousing', SITE + '/course/databases/')}: a university course in Ukrainian, "
+            f"with a {link('reference sheet', SITE + '/course/databases/reference/')} on modelling and Oracle SQL",
+            f"- {link('Irpin City', SITE + '/irpin/')}: a free app for the town of Irpin, also in {link('Ukrainian', SITE + '/irpin/uk/')}",
         ]),
         "## Usage\n\nQuote with the author's name and a link to the page. "
         "Training models on this site is not permitted.",

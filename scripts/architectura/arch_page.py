@@ -38,7 +38,7 @@ html=f'''<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://munister.com/architectura/img/og.jpg">
-<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"Architectura: Italy Drawn","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://munister.com"+pre,"downloadUrl":STORE,"installUrl":STORE,"image":"https://munister.com/architectura/img/icon-512.png","screenshot":"https://munister.com/architectura/img/og.jpg","description":L['desc'],"inLanguage":["en","ru","it"],"author":{"@type":"Person","name":"Viacheslav Munister","url":"https://munister.com/"},"publisher":{"@type":"Organization","name":"EPRIS Journal","url":"https://eprisjournal.com/"}},ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"MobileApplication","name":"Architectura: Italy Drawn","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://munister.com"+pre,"downloadUrl":STORE,"installUrl":STORE,"image":"https://munister.com/architectura/img/icon-512.png","screenshot":"https://munister.com/architectura/img/og.jpg","description":L['desc'],"inLanguage":["en","ru","it"],"author":{"@type":"Person","@id":"https://munister.com/#viacheslav-munister","name":"Viacheslav Munister","url":"https://munister.com/"},"publisher":{"@type":"Organization","name":"EPRIS Journal","url":"https://eprisjournal.com/"}},ensure_ascii=False)}</script>
 <link rel="stylesheet" href="/munister.css?v=59">
 <link rel="stylesheet" href="/theme.css?v=23">
 <link rel="stylesheet" href="/irpin/irpin.css?v=10">
