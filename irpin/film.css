@@ -81,7 +81,7 @@ h2{max-width:9.7em;font-size:clamp(36px,min(5.1vw,9.6vh),104px);line-height:1.02
 .reel .scene{--in:40vh;--out:40vh;--hold:30vh;min-height:calc(var(--s) + var(--in) + var(--hold) + var(--out));scroll-margin-top:calc(-1*var(--in) - 2px)}.reel .scene.long{--hold:62vh}.reel .scene.tour{--hold:140vh}.reel #transport{--hold:88vh}
 .reel .scene+.scene{margin-top:calc(-1*(var(--s) + 40vh))}.reel .scene:first-child{--in:0vh}.reel .scene:has(+footer),.reel .scene:last-child{--out:0vh}
 .reel .pin{pointer-events:none}
-.facts{display:grid;gap:clamp(14px,2.2vh,24px);margin-top:clamp(20px,3.4vh,38px);max-width:27em;font-size:clamp(15px,1.12vw,18px);line-height:1.45;color:var(--soft)}.facts b{display:block;margin-bottom:3px;color:var(--ink);font-size:1.22em;line-height:1.3;font-weight:550;letter-spacing:-.025em}.reel .facts li{opacity:.4;transition:opacity .6s}.reel .facts .on{opacity:1}
+.facts{display:grid;gap:clamp(14px,2.2vh,24px);margin-top:clamp(20px,3.4vh,38px);max-width:27em;font-size:clamp(15px,1.12vw,18px);line-height:1.45;color:var(--soft)}.facts b{display:block;margin-bottom:3px;color:var(--ink);font-size:1.22em;line-height:1.3;font-weight:550;letter-spacing:-.025em}.reel .facts li{transition:opacity .6s}.reel .facts .on{opacity:1}
 .reel .tabs{display:grid}.tabs li{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}.tabs .on{opacity:1;transform:none}
 html:not(.reel) .tabs{display:flex;gap:26px;overflow-x:auto}html:not(.reel) .tabs li{opacity:1;transform:none;flex:0 0 220px}html:not(.reel) .tabs h2{font-size:19px;margin-top:16px;letter-spacing:-.02em}html:not(.reel) .tabs p{font-size:15px;margin-top:6px}
 
@@ -111,5 +111,25 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px clamp(30px,5vw,
 @media(max-height:640px) and (max-width:700px){.board li:nth-child(n+2){display:none}}
 @media(prefers-reduced-motion:reduce){*,:after,:before{transition-duration:.01s!important;transition-delay:0s!important}}
 .cold *{transition:none!important}
+
+/* зупинки прокрутки, покажчик розділів і стрілка далі */
+html.snaps{scroll-snap-type:y mandatory}
+.stops{position:absolute;top:0;left:0;width:1px;height:0;pointer-events:none}.stops i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.snaps footer{scroll-snap-align:end}
+.rail{position:fixed;z-index:4;right:12px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:flex-end}.reel .rail{display:flex}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:28px;padding:0 6px;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-shadow:0 0 10px rgba(3,9,8,.95),0 0 4px rgba(3,9,8,.9)}
+.rail:before{content:"";position:absolute;z-index:-1;top:-18%;bottom:-18%;right:-150px;width:320px;pointer-events:none;background:radial-gradient(closest-side,rgba(3,9,8,.9),rgba(3,9,8,.66) 52%,transparent);opacity:0;transition:opacity .4s}.rail:hover:before,.rail:focus-within:before,.rail.now:before{opacity:1}
+.rail span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap}.rail:hover span,.rail:focus-within span{opacity:.72;transform:none}.rail button:hover span{opacity:1}.rail [aria-current] span{color:var(--gold)}.rail:hover [aria-current] span,.rail:focus-within [aria-current] span,.rail.now [aria-current] span{opacity:1;transform:none}
+.rail i{display:block;width:12px;height:2px;border-radius:1px;background:var(--ink);opacity:.5;box-shadow:0 0 6px rgba(3,9,8,.9);transition:width .35s,opacity .35s,background .35s}.rail [aria-current] i{width:30px;opacity:1;background:var(--gold)}.rail button:hover i{opacity:1}
+.down{position:fixed;z-index:4;right:10px;bottom:max(14px,env(safe-area-inset-bottom));width:48px;height:48px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:none}.reel .down{display:grid;place-items:center}.reel .down[hidden]{display:none}
+.down svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(3,9,8,.95));animation:nudge 2.4s ease-in-out infinite}.down:hover{color:var(--gold)}
+@keyframes nudge{0%,62%,100%{transform:none}78%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.down svg{animation:none}}
+@media(max-width:1000px){
+  /* на вузькому екрані покажчик - тонка смужка вгорі, по відрізку на розділ */
+  .rail:before{display:none}
+  .rail{right:8px;left:8px;top:env(safe-area-inset-top);transform:none;flex-direction:row;align-items:stretch;gap:3px}.rail button{flex:1;display:block;min-height:0;padding:5px 0 8px}.rail span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rail i,.rail [aria-current] i{width:100%;height:2px}.rail i{opacity:.28}.rail .past i{opacity:.7}.rail [aria-current] i{opacity:1}
+}
 
 @media(max-width:380px){.top{gap:10px}.lang{font-size:14px}.pill.small{padding:0 13px;font-size:14px}}

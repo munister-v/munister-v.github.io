@@ -188,9 +188,65 @@ film.then((x) => { shelters = x?.shelters; cams = x?.cam; rails = x?.rail; boxes
 const measure = () => { fresh = true;
   vh = scenes[0].el.firstElementChild.offsetHeight || innerHeight; for (const s of scenes) { const r = s.el.getBoundingClientRect(); s.a = r.top + scrollY; s.end = s.a + r.height; s.b = Math.max(s.a, s.end - vh); if (s.sheet) { s.w = s.sheet.offsetWidth; s.h = s.sheet.offsetHeight; s.x = s.sheet.offsetLeft; s.y = s.sheet.offsetTop; } }
   // сусідні сцени накладаються: одна ще стоїть, друга вже проступає
-  for (const s of scenes) if (s.meets && s.a < s.prev.b) [s.prev.b, s.a] = [s.a, s.prev.b]; for (const s of scenes) { s.in = s.meets ? s.prev.b : s.a; s.out = s.next ? s.next.a : s.b; } reel?.fit(); wake();
+  for (const s of scenes) if (s.meets && s.a < s.prev.b) [s.prev.b, s.a] = [s.a, s.prev.b]; for (const s of scenes) { s.in = s.meets ? s.prev.b : s.a; s.out = s.next ? s.next.a : s.b; } stake(); reel?.fit(); wake();
 };
 const wake = () => { if (!raf && vh) raf = requestAnimationFrame(loop); };
+
+// ── зупинки: один рух колеса чи пальця - одна готова картина, а збоку видно, котра вона ──
+// де сцена стоїть: частка її власного руху, на якій картина вже склалася
+const STAND = { river: 0, bridge: .66, walk: .6, writers: .72, floors: .7, hall: .55, power: .55, shelter: .6, phone: .5, wallet: .82, room: .75 };
+const fixed = (tag, props, label) => { const e = document.body.appendChild(Object.assign(document.createElement(tag), props)); if (label) e.setAttribute('aria-label', label); return e; };
+const pegs = fixed('div', { className: 'stops' }), rail = fixed('nav', { className: 'rail' }, uk ? 'Розділи' : 'Chapters'), down = fixed('button', { type: 'button', className: 'down', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>' }, uk ? 'Далі' : 'Next');
+pegs.setAttribute('aria-hidden', 'true'); rail.innerHTML = scenes.map((s) => `<button type="button"><span>${s.el.dataset.name}</span><i></i></button>`).join('');
+const touch = matchMedia('(pointer:coarse)').matches; let halts = [], here = -1, arrived = false, tween = 0, bound = 0, said = 0;
+const first = (i) => halts.find((h) => h[1] === i)?.[0] ?? 0;
+// до зупинки їдемо плавно: на телефоні це робить сам браузер, на комп'ютері - ми
+const halt = () => { cancelAnimationFrame(tween); tween = 0; }, go = (to) => {
+  halt(); const from = scrollY, d = to - from; if (calm || Math.abs(d) > innerHeight * 2.4) return scrollTo({ top: to, behavior: 'instant' }); if (touch) return scrollTo({ top: to, behavior: 'smooth' });
+  const len = clamp(380 + Math.abs(d) * .36, 450, 900); let start = 0; bound = to;
+  const run = (now) => { start ||= now; const t = clamp((now - start) / len); scrollTo({ top: from + d * (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2), behavior: 'instant' }); tween = t < 1 ? requestAnimationFrame(run) : 0; }; tween = requestAnimationFrame(run);
+};
+const move = (dir) => { const from = tween ? bound : scrollY, next = dir > 0 ? halts.find(([at]) => at > from + 8) : [...halts].reverse().find(([at]) => at < from - 8); if (next) go(next[0]); };
+const spot = () => {
+  const i = halts.reduce((k, [at, s]) => (at <= scrollY + innerHeight * .3 ? s : k), 0); down.hidden = i === scenes.length - 1 || (touch && i > 0); if (i === here) return; here = i;
+  rail.classList.add('now'); clearTimeout(said); said = setTimeout(() => rail.classList.remove('now'), 1800);
+  [...rail.children].forEach((b, k) => { b.classList.toggle('past', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+};
+const stake = () => {
+  const end = root.scrollHeight - innerHeight; halts = [];
+  scenes.forEach((s, i) => {
+    const along = (p) => s.in + p * (s.out - s.in), turns = s.tabs.length > 1 && s.tabs[0].offsetTop === s.tabs[1].offsetTop;
+    // підписи, що змінюють один одного, і вікна письменників на телефоні - кожне своя зупинка
+    const at = turns ? s.tabs.map((_, k) => s.a + (k + .5) / s.tabs.length * (s.b - s.a)) : s.name === 'writers' && tall.matches ? [.22, .52, .82].map(along) : [along(STAND[s.name] ?? .6)];
+    for (const y of at) halts.push([i ? Math.round(clamp(clamp(y, s.a, s.b), 0, end)) : 0, i]);
+  });
+  if (end - halts[halts.length - 1][0] > 40) halts.push([Math.round(end), scenes.length - 1]);
+  while (pegs.children.length < halts.length) pegs.append(document.createElement('i'));
+  while (pegs.children.length > halts.length) pegs.lastChild.remove();
+  halts.forEach(([at], i) => { const e = pegs.children[i]; if (e.style.top !== `${at}px`) e.style.top = `${at}px`; });
+  if (touch && !calm) root.classList.add('snaps');
+  if (!arrived) { arrived = true; const i = scenes.findIndex((s) => s.el.id && `#${s.el.id}` === location.hash); if (i > 0) { const jump = () => scrollTo({ top: first(i), behavior: 'instant' }); jump(); addEventListener('load', () => setTimeout(jump, 60), { once: true }); } }
+  here = -1; spot();
+};
+[...rail.children].forEach((b, i) => b.addEventListener('click', () => go(first(i))));
+down.addEventListener('click', () => move(1));
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'), i = a ? scenes.findIndex((s) => `#${s.el.id}` === a.getAttribute('href')) : -1; if (i > 0) { e.preventDefault(); go(first(i)); history.replaceState(null, '', a.getAttribute('href')); } });
+addEventListener('scroll', spot, { passive: true }); addEventListener('pointerdown', halt, { passive: true });
+// клавіші й колесо: один поштовх - одна зупинка
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input,textarea,select') || (e.key === ' ' && e.target.closest?.('a,button'))) return;
+  const dir = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (dir && !calm) { e.preventDefault(); move(dir); }
+});
+if (!touch && !calm) {
+  let at = 0, armed = true, way = 0, pushed = 0, peak = 0, low = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault();
+    const now = e.timeStamp, size = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1), dir = Math.sign(e.deltaY); if (now - at > 180 || (way && dir !== way)) armed = true; at = now;
+    // інерція тачпада - довгий спадний хвіст: новий поштовх - це коли після спаду рух знову росте, або колесо крутять далі
+    if (!armed) { peak = Math.max(peak, size); if (size < peak * .4) low = Math.min(low, size); armed = now - pushed > 350 && (size > low * 2.5 + 8 || (now - pushed > 850 && size >= peak * .9)); }
+    if (!armed || size < 4) return; armed = false; way = dir; pushed = now; peak = size; low = Infinity; move(dir);
+  }, { passive: false });
+}
 addEventListener('scroll', () => wake(), { passive: true }); addEventListener('resize', measure);
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { gaze[0] = e.clientX / innerWidth * 2 - 1; gaze[1] = e.clientY / innerHeight * 2 - 1; aim = [e.clientX, e.clientY]; wake(); } }, { passive: true });
 addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('a,button')) { aim = [e.clientX, e.clientY]; wake(); } }, { passive: true });
